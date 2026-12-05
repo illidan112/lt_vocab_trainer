@@ -14,7 +14,7 @@ import {
 } from './core.js';
 
 const $ = (selector) => document.querySelector(selector);
-const APP_VERSION = '0.1.13';
+const APP_VERSION = '0.1.14';
 $('#app-version').textContent = APP_VERSION;
 const content = $('#content');
 const notice = $('#notice');
@@ -79,18 +79,37 @@ const formsLine = (word) => {
     : '';
   return formsMarkup + partOfSpeechMarkup;
 };
+// Share the example disclosure across new, catalog, and review cards.
+const exampleMarkup = (word) => /* HTML */ `
+  <p class="example">
+    <button
+      type="button"
+      class="example-toggle"
+      data-action="translate"
+      aria-expanded="${exampleVisible}"
+      aria-controls="example-translation"
+      title="${exampleVisible ? 'Скрыть перевод примера' : 'Показать перевод примера'}"
+    >
+      <span lang="lt">${escape(word.example)}</span>
+    </button>
+  </p>
+  <p
+    id="example-translation"
+    class="example-translation"
+    lang="ru"
+    ${exampleVisible ? '' : 'hidden'}
+  >
+    ${escape(word.exampleTranslation)}
+  </p>
+`;
 const cardMarkup = (word) => /* HTML */ `
   <article class="panel card">
     <div class="illustration" aria-hidden="true">${symbol(word)}</div>
     <h1 lang="lt">${escape(word.displayWord || word.word)}</h1>
     ${formsLine(word)}
     <p class="translation">${escape(word.translation)}</p>
-    <p class="example" lang="lt">${escape(word.example)}</p>
-    <p class="example-translation">${exampleVisible ? escape(word.exampleTranslation) : ' '}</p>
+    ${exampleMarkup(word)}
     <div class="actions">
-      <button class="secondary" data-action="translate">
-        ${exampleVisible ? 'Скрыть перевод' : 'Перевод примера'}
-      </button>
       <button class="secondary" data-action="speak" data-id="${escape(word.id)}">🔊 Слушать</button>
       <button
         class="primary"
@@ -186,9 +205,7 @@ function renderReview() {
           ? /* HTML */ `
               <div class="answer">
                 <h2 lang="lt">${escape(word.displayWord || word.word)}</h2>
-                ${formsLine(word)}
-                <p class="example" lang="lt">${escape(word.example)}</p>
-                <p class="example-translation">${escape(word.exampleTranslation)}</p>
+                ${formsLine(word)} ${exampleMarkup(word)}
                 <button class="secondary" data-action="speak" data-id="${escape(word.id)}">
                   🔊 Слушать
                 </button>
@@ -488,7 +505,10 @@ content.addEventListener('click', (event) => {
   }
   if (action === 'translate') {
     exampleVisible = !exampleVisible;
-    return render();
+    button.setAttribute('aria-expanded', String(exampleVisible));
+    button.title = exampleVisible ? 'Скрыть перевод примера' : 'Показать перевод примера';
+    $('#example-translation').hidden = !exampleVisible;
+    return;
   }
   if (action === 'speak') return speak(byId(button.dataset.id));
   if (action === 'reveal') {
@@ -525,6 +545,7 @@ content.addEventListener('click', (event) => {
     )
       queue.shift();
     revealed = false;
+    exampleVisible = false;
     render();
     return;
   }
