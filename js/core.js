@@ -84,6 +84,31 @@ export function dueIds(progress, today, allowedIds) {
     .map(([id]) => id);
 }
 
+/**
+ * Returns a shuffled copy without changing the input arrays.
+ * With at least two unique IDs, prevents an exact repeat of the previous order.
+ *
+ * @param {string[]} ids Unique word IDs to shuffle.
+ * @param {string[]} previous Previous review queue.
+ * @param {() => number} random Returns a value in [0, 1); injectable for tests.
+ * @returns {string[]} The new review queue.
+ */
+export function shuffleIds(ids, previous = [], random = Math.random) {
+  const shuffled = [...ids];
+  for (let index = shuffled.length - 1; index > 0; index--) {
+    const swapIndex = Math.floor(random() * (index + 1));
+    [shuffled[index], shuffled[swapIndex]] = [shuffled[swapIndex], shuffled[index]];
+  }
+  if (
+    shuffled.length > 1 &&
+    shuffled.length === previous.length &&
+    shuffled.every((id, index) => id === previous[index])
+  ) {
+    shuffled.push(shuffled.shift());
+  }
+  return shuffled;
+}
+
 export function reviewWord(progress, id, choice, today) {
   const item = progress.words[id];
   if (!item || item.status !== 'learning') return progress;

@@ -263,6 +263,21 @@ const checkCard = (word, headingSelector = '.card h1', hasTranslation = true) =>
   click('add');
   assert(state().position === words.length - 1 && state().words[words.at(-1).id], 'Last card failed');
   assert(frame.contentDocument.querySelector('[data-action="next"]').disabled, 'Next enabled on last card');
+  const progressBeforeReview = localStorage.getItem(STORAGE_KEY);
+  const originalRandom = frame.contentWindow.Math.random;
+  frame.contentWindow.Math.random = () => 0.999999;
+  const reviewTab = frame.contentDocument.querySelector('[data-view="review"]');
+  reviewTab.click();
+  const firstReview = frame.contentDocument.querySelector('.review-face').textContent;
+  reviewTab.click();
+  const secondReview = frame.contentDocument.querySelector('.review-face').textContent;
+  assert(firstReview !== secondReview, 'Reopening review did not change word order');
+  frame.contentDocument.querySelector('[data-view="new"]').click();
+  reviewTab.click();
+  assert(frame.contentDocument.querySelector('.review-face').textContent !== secondReview, 'Returning to review did not change word order');
+  assert(localStorage.getItem(STORAGE_KEY) === progressBeforeReview, 'Shuffling review changed progress');
+  frame.contentWindow.Math.random = originalRandom;
+  frame.contentDocument.querySelector('[data-view="new"]').click();
   const registration = await navigator.serviceWorker.ready;
   for (let i = 0; i < 100 && !frame.contentWindow.navigator.serviceWorker.controller; i++) await pause();
   assert(registration.active && frame.contentWindow.navigator.serviceWorker.controller, 'Service worker did not take control');
@@ -301,7 +316,7 @@ const checkCard = (word, headingSelector = '.card h1', hasTranslation = true) =>
   } finally {
     await fetch('/__dictionary-online', { method: 'POST' });
   }
-  result.textContent = 'PASS: version ' + expectedVersion + ', ' + words.length + ' words, forms layout in light/dark themes and review, full catalog, live prefix search by word/displayWord/translation, search focus and filter persistence, empty results and clearing, responsive tabs, catalog cards and study actions, catalog scroll/focus restoration, catalog direct link and offline search, raktas, empty forms, navigation, progress persistence, theme persistence, last card, current offline assets, service worker reload, stale dictionary refresh, dictionary fallback when server is unavailable';
+  result.textContent = 'PASS: version ' + expectedVersion + ', ' + words.length + ' words, forms layout in light/dark themes and review, randomized review entry, full catalog, live prefix search by word/displayWord/translation, search focus and filter persistence, empty results and clearing, responsive tabs, catalog cards and study actions, catalog scroll/focus restoration, catalog direct link and offline search, raktas, empty forms, navigation, progress persistence, theme persistence, last card, current offline assets, service worker reload, stale dictionary refresh, dictionary fallback when server is unavailable';
 })().catch(error => { result.textContent = 'FAIL: ' + error.stack; })
   .then(() => fetch('/__result', { method: 'POST', body: result.textContent }));
 </script>'''.replace(b'__APP_VERSION__', json.dumps(APP_VERSION).encode('utf-8'))

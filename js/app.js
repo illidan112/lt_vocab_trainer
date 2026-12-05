@@ -7,13 +7,14 @@ import {
   writeProgress,
   addWord,
   dueIds,
+  shuffleIds,
   reviewWord,
   moveToEnd,
   importProgress,
 } from './core.js';
 
 const $ = (selector) => document.querySelector(selector);
-const APP_VERSION = '0.1.12';
+const APP_VERSION = '0.1.13';
 $('#app-version').textContent = APP_VERSION;
 const content = $('#content');
 const notice = $('#notice');
@@ -126,7 +127,7 @@ function chooseView(next) {
   view = next;
   selectedWordId = null;
   if (view === 'review') {
-    queue = due();
+    queue = shuffleIds(due(), queue);
     revealed = false;
   }
   exampleVisible = false;
@@ -660,7 +661,7 @@ async function start() {
     progress = readProgress(storage);
     if (progress.position >= words.length) progress.position = 0;
     view = allowedViews.has(location.hash.slice(1)) ? location.hash.slice(1) : 'new';
-    if (view === 'review') queue = due();
+    if (view === 'review') queue = shuffleIds(due());
     render();
     registerOffline();
   } catch (error) {
