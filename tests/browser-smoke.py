@@ -44,6 +44,33 @@ const reload = async selector => {
 const state = () => JSON.parse(localStorage.getItem(STORAGE_KEY));
 const click = action => frame.contentDocument.querySelector(`[data-action="${action}"]`).click();
 const counter = () => frame.contentDocument.querySelector('.navigation span').textContent;
+const checkExample = word => {
+  const doc = frame.contentDocument;
+  const button = doc.querySelector('.example-toggle');
+  const translation = doc.getElementById('example-translation');
+  const saved = localStorage.getItem(STORAGE_KEY);
+  assert(button?.textContent.trim() === word.example, 'Example sentence is not the toggle');
+  assert(button.tagName === 'BUTTON' && button.type === 'button', 'Example needs native keyboard support');
+  assert(button.getAttribute('aria-controls') === translation.id, 'Example does not identify its translation');
+  assert(translation.hidden && button.getAttribute('aria-expanded') === 'false', 'Example translation must start hidden');
+  assert(translation.getBoundingClientRect().height === 0, 'Hidden translation occupies space');
+  const style = frame.contentWindow.getComputedStyle(button);
+  assert(style.backgroundColor === 'rgba(0, 0, 0, 0)' && style.borderTopWidth === '0px', 'Example looks like a filled or bordered button');
+  assert(button.getBoundingClientRect().height >= 44, 'Example touch target is too small');
+  button.scrollIntoView({ block: 'center' });
+  const rect = button.getBoundingClientRect();
+  assert(button.contains(doc.elementFromPoint(rect.x + rect.width / 2, rect.y + rect.height / 2)), 'Example cannot be reached by pointer');
+  button.focus();
+  button.click();
+  assert(!translation.hidden && button.getAttribute('aria-expanded') === 'true', 'Example did not expand');
+  assert(translation.textContent.trim() === word.exampleTranslation, 'Wrong example translation');
+  assert(translation.getBoundingClientRect().top >= button.getBoundingClientRect().bottom, 'Translation is not below the example');
+  assert(doc.documentElement.scrollWidth <= doc.documentElement.clientWidth, 'Example or translation overflows the viewport');
+  assert(doc.activeElement === button, 'Toggling example lost keyboard focus');
+  button.click();
+  assert(translation.hidden && button.getAttribute('aria-expanded') === 'false', 'Example did not collapse');
+  assert(localStorage.getItem(STORAGE_KEY) === saved, 'Toggling example changed progress');
+};
 const checkCard = (word, headingSelector = '.card h1', hasTranslation = true) => {
   const doc = frame.contentDocument;
   const heading = doc.querySelector(headingSelector);
@@ -86,22 +113,35 @@ const checkCard = (word, headingSelector = '.card h1', hasTranslation = true) =>
   const themes = await (await fetch('/data/themes.json')).json();
   assert(Object.keys(words[0].forms || {}).length > 0, 'First fixture needs forms');
   checkCard(words[0]);
+  for (const width of [320, 760]) {
+    frame.style.width = width + 'px';
+    await pause();
+    checkExample(words[0]);
+  }
   frame.contentDocument.getElementById('theme-toggle').click();
   assert(frame.contentDocument.documentElement.dataset.theme === 'dark', 'Dark theme failed');
   checkCard(words[0]);
+  checkExample(words[0]);
   click('translate');
   click('add');
   assert(state().words[words[0].id], 'First word not saved');
   assert(state().position === 1 && counter().startsWith('2 '), 'Study did not advance');
-  assert(frame.contentDocument.querySelector('.example-translation').textContent.trim() === '', 'Translation not reset');
+  assert(frame.contentDocument.querySelector('.example-translation').hidden, 'Translation not reset');
   click('next');
   assert(state().position === 2 && Object.keys(state().words).length === 1, 'Next changed study progress');
   click('previous');
   assert(state().position === 1, 'Previous failed');
   frame.contentDocument.querySelector('[data-view="review"]').click();
   assert(!frame.contentDocument.querySelector('.word-forms'), 'Forms reveal the answer too early');
+  assert(!frame.contentDocument.querySelector('.example'), 'Example reveals the answer too early');
   click('reveal');
   checkCard(words[0], '.answer h2', false);
+  checkExample(words[0]);
+  click('translate');
+  frame.contentDocument.querySelector('[data-choice="again"]').click();
+  assert(!frame.contentDocument.querySelector('.example'), 'Next review exposes the example before reveal');
+  click('reveal');
+  checkExample(words[0]);
   frame.contentDocument.querySelector('[data-view="new"]').click();
   await reload();
   assert(counter().startsWith('2 '), 'Position not restored');
@@ -232,10 +272,11 @@ const checkCard = (word, headingSelector = '.card h1', hasTranslation = true) =>
   const catalogScroll = frame.contentWindow.scrollY;
   frame.contentDocument.querySelector(`.catalog-word[data-id="${catalogWord.id}"]`).click();
   checkCard(catalogWord);
+  checkExample(catalogWord);
   assert(frame.contentDocument.querySelector('[data-view="all"]').classList.contains('active'), 'Opening a card left the catalog tab');
   assert(localStorage.getItem(STORAGE_KEY) === progressBeforeCatalog, 'Opening catalog card changed progress');
   click('translate');
-  assert(frame.contentDocument.querySelector('.example-translation').textContent === catalogWord.exampleTranslation, 'Catalog example translation failed');
+  assert(frame.contentDocument.querySelector('.example-translation').textContent.trim() === catalogWord.exampleTranslation, 'Catalog example translation failed');
   click('add');
   assert(state().words[catalogWord.id] && !state().words.stotis, 'Catalog study action added the wrong homonym');
   assert(state().position === emptyFormsIndex, 'Catalog study action moved the new-word position');
@@ -263,6 +304,21 @@ const checkCard = (word, headingSelector = '.card h1', hasTranslation = true) =>
   click('add');
   assert(state().position === words.length - 1 && state().words[words.at(-1).id], 'Last card failed');
   assert(frame.contentDocument.querySelector('[data-action="next"]').disabled, 'Next enabled on last card');
+  const progressBeforeReview = localStorage.getItem(STORAGE_KEY);
+  const originalRandom = frame.contentWindow.Math.random;
+  frame.contentWindow.Math.random = () => 0.999999;
+  const reviewTab = frame.contentDocument.querySelector('[data-view="review"]');
+  reviewTab.click();
+  const firstReview = frame.contentDocument.querySelector('.review-face').textContent;
+  reviewTab.click();
+  const secondReview = frame.contentDocument.querySelector('.review-face').textContent;
+  assert(firstReview !== secondReview, 'Reopening review did not change word order');
+  frame.contentDocument.querySelector('[data-view="new"]').click();
+  reviewTab.click();
+  assert(frame.contentDocument.querySelector('.review-face').textContent !== secondReview, 'Returning to review did not change word order');
+  assert(localStorage.getItem(STORAGE_KEY) === progressBeforeReview, 'Shuffling review changed progress');
+  frame.contentWindow.Math.random = originalRandom;
+  frame.contentDocument.querySelector('[data-view="new"]').click();
   const registration = await navigator.serviceWorker.ready;
   for (let i = 0; i < 100 && !frame.contentWindow.navigator.serviceWorker.controller; i++) await pause();
   assert(registration.active && frame.contentWindow.navigator.serviceWorker.controller, 'Service worker did not take control');
@@ -301,7 +357,7 @@ const checkCard = (word, headingSelector = '.card h1', hasTranslation = true) =>
   } finally {
     await fetch('/__dictionary-online', { method: 'POST' });
   }
-  result.textContent = 'PASS: version ' + expectedVersion + ', ' + words.length + ' words, forms layout in light/dark themes and review, full catalog, live prefix search by word/displayWord/translation, search focus and filter persistence, empty results and clearing, responsive tabs, catalog cards and study actions, catalog scroll/focus restoration, catalog direct link and offline search, raktas, empty forms, navigation, progress persistence, theme persistence, last card, current offline assets, service worker reload, stale dictionary refresh, dictionary fallback when server is unavailable';
+  result.textContent = 'PASS: version ' + expectedVersion + ', ' + words.length + ' words, forms layout in light/dark themes and review, randomized review entry, full catalog, live prefix search by word/displayWord/translation, search focus and filter persistence, empty results and clearing, responsive tabs, catalog cards and study actions, catalog scroll/focus restoration, catalog direct link and offline search, raktas, empty forms, navigation, progress persistence, theme persistence, last card, current offline assets, service worker reload, stale dictionary refresh, dictionary fallback when server is unavailable';
 })().catch(error => { result.textContent = 'FAIL: ' + error.stack; })
   .then(() => fetch('/__result', { method: 'POST', body: result.textContent }));
 </script>'''.replace(b'__APP_VERSION__', json.dumps(APP_VERSION).encode('utf-8'))

@@ -5,6 +5,7 @@ import {
   emptyProgress,
   addWord,
   dueIds,
+  shuffleIds,
   reviewWord,
   addDays,
   readProgress,
@@ -31,6 +32,16 @@ test('repeat, due dates and year boundary', () => {
 });
 test('again moves to end without duplication', () =>
   assert.deepEqual(moveToEnd(['namas', 'vanduo'], 'namas'), ['vanduo', 'namas']));
+test('review order shuffles on entry and differs from the previous order', () => {
+  const ids = ['namas', 'vanduo', 'stotis'];
+  const first = shuffleIds(ids, [], () => 0);
+  assert.deepEqual(first, ['vanduo', 'stotis', 'namas']);
+  assert.deepEqual(ids, ['namas', 'vanduo', 'stotis']);
+  const second = shuffleIds(ids, first, () => 0);
+  assert.deepEqual(second, ['stotis', 'namas', 'vanduo']);
+  assert.deepEqual(shuffleIds([], first), []);
+  assert.deepEqual(shuffleIds(['namas'], ['namas']), ['namas']);
+});
 test('storage roundtrip and malformed data handling', () => {
   let value;
   const storage = {

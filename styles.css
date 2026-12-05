@@ -169,6 +169,16 @@ button:disabled {
   font-weight: 550;
   line-height: 1.5;
 }
+.example-toggle {
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: inherit;
+  padding: 6px 0;
+  min-height: 44px;
+  max-width: 100%;
+  text-align: inherit;
+}
 .example-translation {
   color: #63758b;
   min-height: 25px;
