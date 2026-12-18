@@ -1,138 +1,115 @@
-# Agent guide
+# Agent guide for Lithuanian Words
 
-These instructions apply to the entire repository. Follow the user's task and preserve unrelated changes already present in the working tree.
+Apply these instructions throughout the repository. Lithuanian Words is a static vocabulary trainer for Russian-speaking learners. It uses native JavaScript modules, HTML, CSS, and JSON. The app runs without a build step, backend, or installed dependencies.
 
-## Project overview
+## Work within the request
 
-Lithuanian Words is a static vocabulary trainer for Russian-speaking learners. It uses native JavaScript modules, HTML, CSS, and JSON. There is no application build step, backend, or runtime framework. Prettier is a local development dependency, not part of the browser app.
+- Read the affected files and inspect `git status`, `git diff`, and `git diff --cached` before editing. Preserve unrelated work, including staged changes.
+- Keep the change focused. Use the existing architecture when it can handle the task. Update the relevant documentation alongside the code.
+- Keep shared configuration, `package-lock.json`, scripts, and tests tracked by Git. Keep `node_modules/` ignored.
+- Create a commit only when the user explicitly requests one. Push, publish, or change repository settings (including GitHub About) only when the user requests the corresponding action.
 
-- Keep user-facing text in Russian and Lithuanian learning content in Lithuanian.
-- Write code comments and repository documentation in English, following the existing style.
-- Preserve local progress, backup compatibility, and offline behavior when making changes.
-- Keep changes focused. Do not introduce a framework, build system, or additional dependency for a task that the existing architecture can handle.
+## Set up the project
 
-## Repository map
+Run commands from the repository root. Use Node.js 20.11+ and npm for development. Run `npm ci` to install the pinned local tools. In PowerShell, use `npm.cmd` if the execution policy blocks `npm.ps1`. Leave the policy unchanged.
 
-| Path                                         | Responsibility                                                          |
-| -------------------------------------------- | ----------------------------------------------------------------------- |
-| `index.html`                                 | App shell, navigation, backup dialog, versioned asset references        |
-| `js/app.js`                                  | Rendering, event handling, search, theme filters, speech, and startup   |
-| `js/core.js`                                 | Progress storage, local dates, review scheduling, and backup validation |
-| `js/theme.js`                                | Light/dark appearance and theme persistence                             |
-| `styles.css`                                 | Responsive layout and light/dark styles                                 |
-| `data/words.json`                            | Dictionary entries and their stable IDs                                 |
-| `data/themes.json`                           | Theme IDs and Lithuanian/Russian names                                  |
-| `sw.js`                                      | Offline asset bundle, cache updates, and fetch fallbacks                |
-| `manifest.webmanifest`, `icons/`, `icon.svg` | PWA metadata and icons                                                  |
-| `scripts/check-assets.js`                    | Dictionary references and asset limits                                  |
-| `scripts/set-version.js`                     | Version synchronization and consistency checks                          |
-| `tests/core.test.js`                         | Progress and review logic tests                                         |
-| `tests/version.test.js`                      | Version synchronization tests                                           |
-| `tests/browser-smoke.py`                     | Browser integration checks using an isolated profile                    |
+Use Python 3 to serve the repository at [localhost:8000](http://localhost:8000/). Run `npm run dev` if `python3` is available. On Windows, use `py -m http.server 8000` or `python -m http.server 8000` as needed. Serve the repository as the site root because asset paths start at `/`. Use localhost or HTTPS for service worker testing. Opening `index.html` through `file://` will not work.
 
-## Setup and commands
+Use an isolated browser profile or [demo mode](http://localhost:8000/?demo=1) for manual checks. Protect the user's normal study progress. To simulate tomorrow or a week from today, switch between `?demo=1&day=1` and `?demo=1&day=7` in the same tab. Demo progress lives in session storage. The appearance setting still uses local storage.
 
-Run commands from the repository root. Development requires Node.js 20.11+ and npm. Python 3 is needed for the local server and browser smoke test. The app itself can be served without installing npm dependencies.
+## Write code and documentation
 
-```sh
-npm ci
-```
+- Write repository documentation and code comments in English.
+- Write interface labels, messages, and translations in Russian. Keep Lithuanian words, forms, and examples in Lithuanian. Always store and display `partOfSpeech` in English.
+- Follow `.editorconfig`, `.gitattributes`, and `.prettierrc.json`. Use UTF-8, LF, and two spaces per indentation level, except for four spaces in Python. Use single quotes and trailing commas in JavaScript as configured by Prettier.
+- Format only the files you changed with the local Prettier CLI, for example `node node_modules/prettier/bin/prettier.cjs --write AGENTS.md`. Reserve `npm run format` for intentional repository-wide formatting. Respect `.prettierignore`, including `data/`, `icons/`, `icon.svg`, and `package-lock.json`.
 
-Use the lockfile to install the pinned development dependencies. Do not install Prettier globally. In Windows PowerShell, use `npm.cmd` instead of `npm` if execution policy blocks `npm.ps1`; changing execution policy is unnecessary.
+### Comments
 
-| Command                         | Purpose                                                                                           |
-| ------------------------------- | ------------------------------------------------------------------------------------------------- |
-| `npm run dev`                   | Serve the repository at `http://localhost:8000` using `python3`                                   |
-| `npm test`                      | Run all `tests/*.test.js` files with Node's built-in test runner                                  |
-| `npm run check`                 | Check file limits, theme definitions, duplicate word IDs, theme references, and local media paths |
-| `npm run format`                | Apply Prettier to supported files, respecting `.prettierignore`                                   |
-| `npm run format:check`          | Check formatting without changing files                                                           |
-| `npm run version:set -- 0.1.13` | Set an explicit release version across all versioned files; the number is an example              |
-| `npm run version:check`         | Check version consistency against `package.json`                                                  |
-| `python tests/browser-smoke.py` | Run browser integration checks separately from `npm test`                                         |
+- Explain a decision, constraint, or fallback that a reader could miss. Skip comments that restate the code. Update or remove explanations that your change makes inaccurate. Leave unrelated comments alone.
+- Write ordinary comments as short English sentences with an initial capital and a final period. Place them directly above the relevant code. Use `//` in JavaScript, `#` in Python, `/* ... */` in CSS, and `<!-- ... -->` in HTML.
+- In an otherwise empty JavaScript `catch` block, use a brief `/* ... */` comment to explain the fallback.
+- Use JSDoc when a function makes guarantees that its signature leaves unclear, such as preserving its inputs or avoiding repeated results. Document the guarantees, parameters, and return value as in `shuffleIds` in `js/core.js`.
+- Preserve tooling annotations exactly. Keep `/* HTML */` immediately before HTML template literals so Prettier formats the markup. Sentence formatting applies only to prose.
 
-If `python3` is unavailable on Windows, start the server with `py -m http.server 8000` or `python -m http.server 8000`. The browser test can likewise be run with `py` or `python3` when that is the available Python launcher.
+## Preserve application behavior
 
-Open the app through HTTP, not `file://`. Asset paths are absolute from `/`, so serve the repository as the site root. A deployed PWA needs a secure context; localhost is suitable for development.
+### Progress and backups
 
-## Code style
+- Keep storage, scheduling, and backup validation in `js/core.js` so they can be tested without a DOM. Keep browser interactions in `js/app.js`.
+- Preserve the storage key, schema, and word IDs. Include a compatible migration for saved progress and backups if the task changes the key or schema, renames IDs, or merges or removes entries.
+- Distinguish missing progress from unreadable data. Report invalid saved data and leave it intact. Never silently replace it with empty progress.
+- Use `localDay` and `addDays` for review dates. Count local calendar days. Avoid UTC date slicing and fixed millisecond offsets.
 
-- Follow `.prettierrc.json`, `.editorconfig`, and `.gitattributes`: UTF-8, LF, two-space indentation, JavaScript single quotes, and trailing commas. Python uses four spaces.
-- Keep the `/* HTML */` annotations on HTML template literals so Prettier formats their markup.
-- Preserve escaping when interpolating dictionary content into HTML; use the existing `escape` helper in `js/app.js`.
-- Use `js/core.js` for progress/date logic and `js/app.js` for browser interaction. Keep core behavior testable without a DOM.
-- `data/`, icons, and `package-lock.json` are excluded from automatic Prettier formatting. Preserve dictionary ordering and avoid unrelated data reformatting.
-- Commit shared configuration, `package-lock.json`, scripts, and tests. `node_modules/` remains ignored.
+### Dictionary and themes
 
-## Behavioral contracts
-
-### Progress and dictionary data
-
-- Word IDs are persistent keys in saved progress. Renaming or removing IDs can hide studied words and prevent old backups from importing. Provide an explicit migration when such a change is part of the task.
-- Preserve the storage key and schema unless the task includes a compatible migration. Never silently replace unreadable progress with empty data.
-- Review dates use local calendar days through `localDay` and `addDays`. Do not replace them with UTC date slicing or fixed millisecond offsets.
-- Keep word IDs unique and `theme` references valid. Theme IDs and both language names come from `data/themes.json`.
-- Follow the README's theme assignment rules. Do not add new themes outside the agreed task scope.
-- Preserve Lithuanian diacritics, stress marks, forms, and example translations. Do not change dictionary text as a side effect of refactoring.
-- `npm run check` does not validate every dictionary field or prove linguistic correctness. Inspect edited entries as well as running it.
+- Keep IDs unique in `data/words.json`. Give each entry a valid `theme` from `data/themes.json`, which defines the theme IDs and names in both languages.
+- Follow the [theme assignment rules](README.md#word-themes). Obtain agreement before adding a theme.
+- Preserve entry order, diacritics, stress marks, forms, and example translations unless the task specifically changes them. Inspect edited entries manually. `scripts/check-assets.js` checks file limits, theme definitions, duplicate word IDs, theme references, and local media paths. It cannot verify every field or linguistic accuracy.
 
 ### Interface
 
-- The All words catalog combines prefix search over `word`, `displayWord`, and `translation` with the selected word themes. Search is case-insensitive and NFC-normalized.
-- Theme checkboxes initially select every theme; selecting none shows an empty list. The theme dropdown starts collapsed. Search and selected themes survive tab/card navigation until reload.
-- Opening a catalog card does not change study progress. Adding it to study does not move the New words position. Returning restores catalog focus and scroll position.
-- Preserve light/dark appearance, keyboard focus, accessible labels, and narrow-screen layout. Review answers must remain hidden until revealed.
+- Keep the app shell, navigation, and backup dialog in `index.html`. Preserve theme persistence in `js/theme.js` and responsive light and dark layouts in `styles.css`.
+- Use the `escape` helper in `js/app.js` when interpolating dictionary values into HTML.
+- In «Все слова», combine the selected themes with case-insensitive, NFC-normalized prefix search across `word`, `displayWord`, and `translation`.
+- Start with the theme dropdown collapsed and all themes selected. Show an empty list when none are selected. Preserve the search and selection across tabs and cards until reload.
+- Leave progress untouched when opening a catalog card. Keep the «Новые слова» position when adding a word from the catalog. Restore focus and scroll position when returning to the list.
+- Keep review answers hidden until revealed. Preserve keyboard focus, accessible labels, and usable controls on narrow screens.
 
-### Offline assets and versions
+### Offline behavior and releases
 
-- Treat `package.json` as the release version source of truth. Use `npm run version:set -- X.Y.Z` with a numeric release version instead of editing version copies manually. The script also updates the root lockfile version, app version, HTML asset URLs, and service worker cache/asset URLs. It does not create a commit or tag.
-- When preparing changes to cached application assets for delivery, update the release/cache version with that command. Documentation-only changes do not need a version bump.
-- If a new file is required offline, add it to `CORE` in `sw.js`. If the versioned asset layout changes, update `scripts/set-version.js` and its tests too.
-- Preserve the complete-bundle installation behavior, network-first dictionary/theme refresh, and cached fallbacks. Do not fix update problems by asking users to clear their progress or browser storage.
+- Keep PWA metadata in `manifest.webmanifest` and icons in `icons/` and `icon.svg`. Add files required offline to `CORE` in `sw.js`. Install the entire bundle successfully before activating the worker.
+- Fetch the dictionary and themes from the network first and retain cached fallbacks. Preserve offline navigation. Never ask users to clear progress or browser storage to fix an update.
+- Bump the version once per completed change that affects cached application files, even when the change spans several files. Include dictionary and theme data in this rule. Skip the bump for changes limited to documentation, tests, or development tools.
+- Read the current version from `package.json`. Increment the patch number by default, or use the version the user specifies. Run `npm run version:set -- X.Y.Z` with the chosen numeric version before verification.
+- Let `scripts/set-version.js` synchronize the package files, displayed version, versioned asset URLs, and service worker cache name. Do not edit version copies manually. The command creates no commit or tag.
+- When changing which URLs carry a version, update the script and its tests. Check the expected references in both `index.html` and `sw.js`.
 
-## Existing tests and their limits
+## Maintain tests
 
-`npm test` currently runs seven tests in two files:
+- Review both the Node tests and the browser scenario for expectations affected by the change. When the requested behavior changes an expected result, update every affected assertion and fixture in the same change.
+- Derive expected results from the requested behavior. If a result changes unexpectedly, investigate and fix the regression. Never weaken, skip, or delete a check just to make the suite pass.
+- If no test covers the changed behavior, add one. For a bug fix, include a regression case that fails before the fix and passes afterward.
+- Use the [verification table](#verify-the-change) to decide which suites to run. Documentation and formatting alone do not require new tests.
 
-- `tests/core.test.js` has five tests covering review intervals and the year boundary, duplicate additions, the repeat-again queue, storage roundtrips and malformed JSON, rejection of foreign backup IDs, and backup preservation of dictionary position and review dates.
-- `tests/version.test.js` has two tests covering synchronization of manifests/UI/assets/cache, preservation of unrelated content and dependency versions, idempotence, and rejection of invalid versions or missing markers without changing the input objects.
+| Test file                | Coverage                                                                                                                    |
+| ------------------------ | --------------------------------------------------------------------------------------------------------------------------- |
+| `tests/core.test.js`     | Local dates, review intervals and queue order, duplicate additions, storage errors, backup validation and restoration       |
+| `tests/version.test.js`  | Version synchronization, preservation of unrelated content, idempotence, invalid versions and missing markers               |
+| `tests/browser-smoke.py` | Cards, navigation, progress, appearance, search, filters, focus, responsive layouts, service worker updates and cached data |
 
-The browser smoke test is **not** included in `npm test`. It starts its own HTTP server on a free localhost port and launches an installed Chromium browser headlessly with a temporary profile; a separately running development server is unnecessary. It looks for `BROWSER`, then the configured Windows Chrome and Edge executable paths. Set `BROWSER` to an existing executable if auto-detection fails, for example in PowerShell:
+## Verify the change
+
+Apply every row that matches the final diff, including changes made by the version script. Run each required check once. A version bump changes runtime files and requires the browser smoke test. Editing only the version script and its Node tests does not.
+
+`npm test` runs `tests/*.test.js` with Node's built-in test runner. Run `npm run version:check` whenever you touch versioned assets.
+
+| Change                                             | Additional checks                                                                                              |
+| -------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
+| Documentation only                                 | Use the [final checks](#finish-the-task) below.                                                                |
+| Progress, dates, or backups                        | Run `npm test`. Run the browser smoke test for behavior exposed in the UI.                                     |
+| Dictionary, themes, or media                       | Run `npm run check` and `npm test`. Run the browser smoke test if catalog behavior or test fixtures change.    |
+| HTML, CSS, browser UI code, PWA, or service worker | Run `npm test`, `npm run check`, `npm run version:check`, and the browser smoke test. Inspect the affected UI. |
+| Version script or release version                  | Run `npm test` and `npm run version:check`.                                                                    |
+| Asset validation script                            | Run `npm run check` and `npm test`.                                                                            |
+| Formatting or tool configuration                   | Run `npm test` and the browser smoke test if runtime code or templates are reformatted.                        |
+| Test files                                         | Run each changed suite.                                                                                        |
+
+### Browser smoke test
+
+Run `python tests/browser-smoke.py` separately from `npm test`. Use `py` or `python3` if needed. The script starts its own local server on a free port and runs headless Chromium with a temporary profile. It checks `BROWSER` first, then the configured Windows Chrome and Edge paths. If discovery fails, set `BROWSER` to an installed executable.
 
 ```powershell
 $env:BROWSER = 'C:\Program Files\Google\Chrome\Application\chrome.exe'
 python tests/browser-smoke.py
 ```
 
-It checks card content/forms, theme persistence, navigation, progress, catalog/search/filter behavior, dropdown toggling, empty results, focus/scroll restoration, layouts at 320 and 760 pixels, service worker assets, stale dictionary refresh, and dictionary/theme fallback when the server returns an error. Success prints `PASS`; assertion failures and timeouts return a nonzero exit status.
+- Look for `PASS` and a successful exit. The first failure or timeout stops the scenario, leaving later assertions untested.
+- Inspect changed controls for visibility, focus, and actual keyboard, pointer, or touch access. The script uses DOM `.click()`, which can activate hidden controls. It checks layouts at 320 and 760 pixels.
+- Treat the offline result as coverage of dictionary and theme endpoint failures. The rest of the server stays online.
 
-Important limits:
+### Finish the task
 
-- UI interactions use DOM `.click()` calls, which can activate hidden controls. Passing this test does not prove every control is reachable by mouse, touch, or keyboard. For UI changes, inspect the affected interaction and visibility as well.
-- The offline scenario simulates unavailable dictionary/theme endpoints, not a complete loss of network connectivity.
-- The smoke suite is a single sequential scenario: an early failure prevents later assertions from running.
-- Use the isolated test profile or `?demo=1` mode when exploring changes; do not alter the user's normal progress to test behavior.
-
-For manual date checks, use `http://localhost:8000/?demo=1&day=1` or `?demo=1&day=7`. This mode uses separate tab session storage. Change the URL parameter in the same tab to advance the simulated day.
-
-## Verification workflow
-
-1. Read the affected code and inspect `git status`/`git diff` before editing. Preserve existing work and keep the diff limited to the task.
-2. Implement the change and update relevant documentation. Add or adjust tests for changed behavior and meaningful regressions; documentation or formatting alone does not require new tests.
-3. Format changed supported files. Use the local Prettier CLI for a focused change, for example `node node_modules/prettier/bin/prettier.cjs --write AGENTS.md`, or `npm run format` when formatting the whole repository is intended.
-4. Choose checks according to the change:
-
-| Change                                                  | Checks                                                                                                 |
-| ------------------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
-| Documentation only                                      | `npm run format:check`, `git diff --check`                                                             |
-| Progress, scheduling, or backup logic                   | `npm test`; browser smoke test if affected behavior is exposed through the UI                          |
-| Dictionary, themes, or media                            | `npm run check`, `npm test`; browser smoke test when catalog behavior or its fixtures are affected     |
-| HTML, CSS, app/theme JavaScript, PWA, or service worker | `npm test`, `npm run check`, `npm run version:check`, browser smoke test; inspect affected UI behavior |
-| Version tooling or release version                      | `npm test`, `npm run version:check`; browser smoke test when runtime versioned files change            |
-| Formatting/tool configuration                           | `npm run format:check`; `npm test` and browser smoke test if runtime code/templates are reformatted    |
-
-5. For source changes, finish with `npm run format:check` and `git diff --check`. Run `npm run version:check` whenever versioned assets are touched. Repeat checks only after relevant changes or failures.
-6. Treat unavailable tools or sandbox restrictions as a blocked check, not a passing test. Use the environment's permission mechanism when necessary; do not disable security protections. Report the exact unrun check and reason.
-7. Summarize the change and actual verification results. Distinguish automated assertions from manual UI inspection. Do not claim all checks passed if any required check was skipped.
-
-Commit, push, publish, and repository-setting changes only when they are part of the user's request. GitHub About is repository metadata and is not populated from README automatically.
+- Run `npm run format:check` and `git diff --check` for every change. Review the final diff for unrelated edits. Repeat checks after relevant edits or failures.
+- Use the environment's permission mechanism when necessary. Keep security protections enabled. Report blocked checks by command and reason.
+- Summarize the changes and verification results. Distinguish automated checks from manual inspection and identify anything unverified.
