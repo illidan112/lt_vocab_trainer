@@ -14,7 +14,7 @@ import {
 } from './core.js';
 
 const $ = (selector) => document.querySelector(selector);
-const APP_VERSION = '0.1.14';
+const APP_VERSION = '0.1.15';
 $('#app-version').textContent = APP_VERSION;
 const content = $('#content');
 const notice = $('#notice');
