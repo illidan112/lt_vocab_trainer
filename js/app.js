@@ -14,7 +14,7 @@ import {
 } from './core.js';
 
 const $ = (selector) => document.querySelector(selector);
-const APP_VERSION = '0.1.14';
+const APP_VERSION = '0.1.19';
 $('#app-version').textContent = APP_VERSION;
 const content = $('#content');
 const notice = $('#notice');
@@ -41,7 +41,8 @@ let queue = [];
 let revealed = false;
 let exampleVisible = false;
 let lastRemoved = null;
-let voices = [];
+let activeAudio = null;
+let audioNoticeTimer;
 const escape = (value) =>
   String(value ?? '').replace(
     /[&<>"']/g,
@@ -62,10 +63,17 @@ const symbol = (word) =>
       `
     : escape(word.symbol || '📝');
 const formsLine = (word) => {
-  const forms = Object.values(word.forms || {});
-  const formsMarkup = forms.length
+  const forms = word.forms || {};
+  const lines =
+    forms.m && forms.f
+      ? ['m', 'f'].map((gender) => {
+          const { nominative, genitive } = forms[gender];
+          return `${gender}: ${nominative}, ${genitive}`;
+        })
+      : [Object.values(forms).join(', ')];
+  const formsMarkup = lines[0]
     ? /* HTML */ `
-        <p class="word-forms muted" lang="lt">${escape(forms.join(', '))}</p>
+        <p class="word-forms muted" lang="lt">${lines.map(escape).join('<br>')}</p>
       `
     : word.grammarNote
       ? /* HTML */ `
@@ -124,12 +132,20 @@ const cardMarkup = (word) => /* HTML */ `
 `;
 
 function message(text) {
+  clearMessage();
   notice.textContent = text;
   notice.hidden = false;
 }
 function clearMessage() {
+  clearTimeout(audioNoticeTimer);
+  notice.classList.remove('audio-notice');
   notice.hidden = true;
   notice.textContent = '';
+}
+function audioMessage(text) {
+  message(text);
+  notice.classList.add('audio-notice');
+  audioNoticeTimer = setTimeout(clearMessage, 3500);
 }
 function save(next) {
   try {
@@ -413,6 +429,7 @@ function updateThemeSelection() {
   $('#all-themes').indeterminate = selectedThemes.size > 0 && selectedThemes.size < themes.length;
 }
 function render() {
+  stopAudio();
   updateNav();
   if (view === 'new') renderNew();
   else if (view === 'review') renderReview();
@@ -420,37 +437,44 @@ function render() {
   else renderMine();
 }
 
-async function speak(word) {
-  if (word.audio) {
-    try {
-      const audio = new Audio(word.audio);
-      await audio.play();
-      return;
-    } catch {
-      message('Аудиофайл не воспроизвёлся. Попробуем литовский голос устройства.');
-    }
-  }
-  if (!('speechSynthesis' in window)) {
-    message('Озвучка не поддерживается этим браузером.');
-    return;
-  }
-  voices = speechSynthesis.getVoices();
-  const voice = voices.find((v) => v.lang.toLowerCase().startsWith('lt'));
-  if (!voice) {
-    message(
-      'Литовский голос не найден на устройстве. Можно добавить готовые аудиофайлы в будущей версии.',
-    );
-    return;
-  }
-  speechSynthesis.cancel();
-  const utterance = new SpeechSynthesisUtterance(word.word);
-  utterance.lang = 'lt-LT';
-  utterance.voice = voice;
-  utterance.rate = 0.85;
-  utterance.onerror = () => message('Не удалось воспроизвести литовский голос.');
-  speechSynthesis.speak(utterance);
+function stopAudio() {
+  if (notice.classList.contains('audio-notice')) clearMessage();
+  if (!activeAudio) return;
+  const audio = activeAudio;
+  activeAudio = null;
+  audio.pause();
+  audio.removeAttribute('src');
+  audio.load();
 }
 
+async function speak(word) {
+  stopAudio();
+  if (!word.audio) return audioMessage('Аудио для этого слова отсутствует.');
+
+  const audio = new Audio(word.audio);
+  activeAudio = audio;
+  const failed = () => {
+    // A previous play request can reject after the user has switched cards.
+    if (activeAudio !== audio) return;
+    activeAudio = null;
+    audioMessage(
+      navigator.onLine
+        ? 'Не удалось воспроизвести аудио. Попробуйте ещё раз.'
+        : 'Аудио недоступно. Проверьте подключение к интернету.',
+    );
+  };
+  audio.onerror = failed;
+  audio.onended = () => {
+    if (activeAudio === audio) activeAudio = null;
+  };
+  try {
+    await audio.play();
+  } catch {
+    failed();
+  }
+}
+
+window.addEventListener('pagehide', stopAudio);
 document
   .querySelectorAll('[data-view]')
   .forEach((tab) => tab.addEventListener('click', () => chooseView(tab.dataset.view)));

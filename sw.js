@@ -1,10 +1,10 @@
-const CACHE = 'lt-words-v0.1.14';
+const CACHE = 'lt-words-v0.1.19';
 const CORE = [
   '/',
   '/index.html',
-  '/styles.css?v=0.1.14',
-  '/js/app.js?v=0.1.14',
-  '/js/theme.js?v=0.1.14',
+  '/styles.css?v=0.1.19',
+  '/js/app.js?v=0.1.19',
+  '/js/theme.js?v=0.1.19',
   '/js/core.js',
   '/data/words.json',
   '/data/themes.json',

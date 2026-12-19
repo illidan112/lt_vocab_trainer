@@ -18,7 +18,7 @@ BROWSER = next((Path(path) for path in (
 if BROWSER is None:
     raise SystemExit('Set BROWSER to the path of a Chromium browser.')
 
-PAGE = b'''<!doctype html><meta charset="utf-8"><body>
+PAGE = '''<!doctype html><meta charset="utf-8"><body>
 <pre id="result">RUNNING</pre><iframe id="app" src="/"></iframe>
 <script type="module">
 import { STORAGE_KEY } from '/js/core.js';
@@ -44,6 +44,44 @@ const reload = async selector => {
 const state = () => JSON.parse(localStorage.getItem(STORAGE_KEY));
 const click = action => frame.contentDocument.querySelector(`[data-action="${action}"]`).click();
 const counter = () => frame.contentDocument.querySelector('.navigation span').textContent;
+const pressListen = () => {
+  const doc = frame.contentDocument;
+  const button = doc.querySelector('[data-action="speak"]');
+  button.scrollIntoView({ block: 'center' });
+  const rect = button.getBoundingClientRect();
+  assert(rect.height >= 44 && button.contains(doc.elementFromPoint(rect.x + rect.width / 2, rect.y + rect.height / 2)), 'Listen button is unreachable');
+  button.focus();
+  button.click();
+  assert(doc.activeElement === button, 'Listening lost focus');
+};
+const checkPlayback = async word => {
+  const saved = localStorage.getItem(STORAGE_KEY);
+  const media = frame.contentWindow.HTMLMediaElement.prototype;
+  const play = media.play;
+  let audio, started;
+  // Exercise the real MP3 decoder without sending sound to the user's speakers.
+  media.play = function () {
+    audio = this;
+    audio.muted = true;
+    started = play.call(audio);
+    return started;
+  };
+  try {
+    pressListen();
+    assert(audio && word.audio && new URL(audio.src).pathname === word.audio, 'Incorrect recording');
+    try {
+      await started;
+    } catch (error) {
+      throw Error('Playback failed for ' + word.id + ': ' + error + ' (media error ' + audio.error?.message + ')');
+    }
+    assert(!audio.paused && audio.duration > 0, 'Recording did not start');
+    assert(frame.contentDocument.getElementById('notice').hidden, 'Unexpected playback warning');
+    assert(localStorage.getItem(STORAGE_KEY) === saved, 'Listening changed progress');
+    return audio;
+  } finally {
+    media.play = play;
+  }
+};
 const checkExample = word => {
   const doc = frame.contentDocument;
   const button = doc.querySelector('.example-toggle');
@@ -80,6 +118,12 @@ const checkCard = (word, headingSelector = '.card h1', hasTranslation = true) =>
   if (!values.length) {
     assert(forms?.textContent === word.grammarNote, 'Grammar note not displayed for empty forms');
     assert(forms.getAttribute('lang') !== 'lt', 'Grammar note is incorrectly marked as Lithuanian');
+  } else if (word.forms.m && word.forms.f) {
+    const { m, f } = word.forms;
+    const lines = forms.innerText.split(String.fromCharCode(10));
+    assert(lines.length === 2, 'Paired nouns must show two lines');
+    assert(lines[0] === 'm: ' + m.nominative + ', ' + m.genitive, 'Wrong masculine forms');
+    assert(lines[1] === 'f: ' + f.nominative + ', ' + f.genitive, 'Wrong feminine forms');
   } else {
     assert(forms?.textContent === values.join(', '), 'Not all forms are displayed');
   }
@@ -113,6 +157,21 @@ const checkCard = (word, headingSelector = '.card h1', hasTranslation = true) =>
   const themes = await (await fetch('/data/themes.json')).json();
   assert(Object.keys(words[0].forms || {}).length > 0, 'First fixture needs forms');
   checkCard(words[0]);
+  const firstAudio = await checkPlayback(words[0]);
+  const replay = await checkPlayback(words[0]);
+  assert(firstAudio.paused, 'Repeated playback overlaps');
+  const media = frame.contentWindow.HTMLMediaElement.prototype;
+  const play = media.play;
+  try {
+    media.play = () => Promise.reject(new DOMException('Playback blocked', 'NotAllowedError'));
+    pressListen();
+    await pause();
+    const warning = frame.contentDocument.getElementById('notice');
+    assert(!warning.hidden && warning.textContent.includes('Не удалось воспроизвести аудио'), 'Playback failure notice missing');
+  } finally {
+    media.play = play;
+  }
+  assert(replay.paused, 'Restarting failed to stop the previous recording');
   for (const width of [320, 760]) {
     frame.style.width = width + 'px';
     await pause();
@@ -123,7 +182,9 @@ const checkCard = (word, headingSelector = '.card h1', hasTranslation = true) =>
   checkCard(words[0]);
   checkExample(words[0]);
   click('translate');
+  const beforeNext = await checkPlayback(words[0]);
   click('add');
+  assert(beforeNext.paused, 'Audio continued after leaving the card');
   assert(state().words[words[0].id], 'First word not saved');
   assert(state().position === 1 && counter().startsWith('2 '), 'Study did not advance');
   assert(frame.contentDocument.querySelector('.example-translation').hidden, 'Translation not reset');
@@ -136,6 +197,7 @@ const checkCard = (word, headingSelector = '.card h1', hasTranslation = true) =>
   assert(!frame.contentDocument.querySelector('.example'), 'Example reveals the answer too early');
   click('reveal');
   checkCard(words[0], '.answer h2', false);
+  await checkPlayback(words[0]);
   checkExample(words[0]);
   click('translate');
   frame.contentDocument.querySelector('[data-choice="again"]').click();
@@ -152,6 +214,17 @@ const checkCard = (word, headingSelector = '.card h1', hasTranslation = true) =>
   localStorage.setItem(STORAGE_KEY, JSON.stringify({ ...state(), position: raktasIndex }));
   await reload();
   checkCard(words[raktasIndex]);
+  const pairIndex = words.findIndex(word => word.id === 'senelis');
+  assert(pairIndex >= 0 && words[pairIndex].forms.f, 'Paired noun fixture missing');
+  localStorage.setItem(STORAGE_KEY, JSON.stringify({ ...state(), position: pairIndex }));
+  await reload();
+  for (const width of [320, 760]) {
+    frame.style.width = width + 'px';
+    await pause();
+    checkCard(words[pairIndex]);
+    const doc = frame.contentDocument;
+    assert(doc.documentElement.scrollWidth <= doc.documentElement.clientWidth, 'Paired noun card overflows');
+  }
   const emptyFormsIndex = words.findIndex(word => !Object.keys(word.forms || {}).length);
   assert(emptyFormsIndex >= 0, 'Empty forms fixture missing');
   localStorage.setItem(STORAGE_KEY, JSON.stringify({ ...state(), position: emptyFormsIndex }));
@@ -266,12 +339,27 @@ const checkCard = (word, headingSelector = '.card h1', hasTranslation = true) =>
     const tabs = [...doc.querySelectorAll('[data-view]')];
     assert(tabs.length === 4 && tabs.every(tab => tab.getBoundingClientRect().right <= doc.documentElement.clientWidth), 'Tabs do not fit at ' + width);
   }
+  const missing = words.find(word => !word.audio);
+  assert(missing, 'Missing audio fixture unavailable');
+  frame.contentDocument.querySelector(`.catalog-word[data-id="${missing.id}"]`).click();
+  const notice = frame.contentDocument.getElementById('notice');
+  for (const width of [320, 760]) {
+    frame.style.width = width + 'px';
+    await pause();
+    pressListen();
+    assert(!notice.hidden && notice.textContent === 'Аудио для этого слова отсутствует.', 'Missing audio notice is incorrect');
+    const rect = notice.getBoundingClientRect();
+    assert(rect.height > 0 && rect.top >= 0 && rect.bottom <= frame.contentWindow.innerHeight && rect.left >= 0 && rect.right <= width, 'Audio notice is outside the viewport');
+  }
+  click('back-to-all');
+  assert(notice.hidden, 'Audio warning stayed visible on another screen');
   const catalogWord = words.find(word => word.id === 'stotis_verb');
   assert(catalogWord && !state().words[catalogWord.id], 'Catalog fixture must be a separate, unstudied homonym');
   frame.contentWindow.scrollTo(0, 600);
   const catalogScroll = frame.contentWindow.scrollY;
   frame.contentDocument.querySelector(`.catalog-word[data-id="${catalogWord.id}"]`).click();
   checkCard(catalogWord);
+  await checkPlayback(catalogWord);
   checkExample(catalogWord);
   assert(frame.contentDocument.querySelector('[data-view="all"]').classList.contains('active'), 'Opening a card left the catalog tab');
   assert(localStorage.getItem(STORAGE_KEY) === progressBeforeCatalog, 'Opening catalog card changed progress');
@@ -358,9 +446,9 @@ const checkCard = (word, headingSelector = '.card h1', hasTranslation = true) =>
     await fetch('/__dictionary-online', { method: 'POST' });
   }
   result.textContent = 'PASS: version ' + expectedVersion + ', ' + words.length + ' words, forms layout in light/dark themes and review, randomized review entry, full catalog, live prefix search by word/displayWord/translation, search focus and filter persistence, empty results and clearing, responsive tabs, catalog cards and study actions, catalog scroll/focus restoration, catalog direct link and offline search, raktas, empty forms, navigation, progress persistence, theme persistence, last card, current offline assets, service worker reload, stale dictionary refresh, dictionary fallback when server is unavailable';
-})().catch(error => { result.textContent = 'FAIL: ' + error.stack; })
+})().catch(error => { result.textContent = 'FAIL: ' + (error.stack || String(error)); })
   .then(() => fetch('/__result', { method: 'POST', body: result.textContent }));
-</script>'''.replace(b'__APP_VERSION__', json.dumps(APP_VERSION).encode('utf-8'))
+</script>'''.encode('utf-8').replace(b'__APP_VERSION__', json.dumps(APP_VERSION).encode('utf-8'))
 
 
 finished = threading.Event()
@@ -403,8 +491,10 @@ server = http.server.ThreadingHTTPServer(('127.0.0.1', 0), functools.partial(Han
 threading.Thread(target=server.serve_forever, daemon=True).start()
 try:
     with tempfile.TemporaryDirectory(prefix='lt-words-smoke-') as profile:
+        # DOM clicks lack user activation, so allow muted playback in the isolated test profile.
         browser = subprocess.Popen([
             str(BROWSER), '--headless', '--disable-gpu', '--no-first-run',
+            '--mute-audio', '--autoplay-policy=no-user-gesture-required',
             '--no-default-browser-check', f'--user-data-dir={profile}',
             '--remote-debugging-port=0', '--disable-background-networking',
             f'http://127.0.0.1:{server.server_port}/__smoke',

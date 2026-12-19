@@ -408,6 +408,18 @@ dialog::backdrop {
   padding: 12px 15px;
   line-height: 1.4;
 }
+#notice.audio-notice {
+  position: fixed;
+  z-index: 10;
+  top: calc(env(safe-area-inset-top, 0px) + 12px);
+  inset-inline: 12px;
+  width: fit-content;
+  max-width: min(440px, 100% - 24px);
+  margin: 0 auto;
+  text-align: center;
+  box-shadow: 0 4px 16px #14273e26;
+  pointer-events: none;
+}
 footer {
   color: #718298;
   text-align: center;
