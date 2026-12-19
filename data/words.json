@@ -15,7 +15,8 @@
     "translation": "дом",
     "example": "Tai mano namas.",
     "exampleTranslation": "Это мой дом.",
-    "symbol": "🏠"
+    "symbol": "🏠",
+    "audio": "/data/sound/n/namas.mp3"
   },
   {
     "id": "vanduo",
@@ -33,7 +34,8 @@
     "translation": "вода",
     "example": "Aš geriu vandenį.",
     "exampleTranslation": "Я пью воду.",
-    "symbol": "💧"
+    "symbol": "💧",
+    "audio": "/data/sound/v/vanduo.mp3"
   },
   {
     "id": "duona",
@@ -51,7 +53,8 @@
     "translation": "хлеб",
     "example": "Perku duoną.",
     "exampleTranslation": "Я покупаю хлеб.",
-    "symbol": "🍞"
+    "symbol": "🍞",
+    "audio": "/data/sound/d/duona.mp3"
   },
   {
     "id": "knyga",
@@ -69,7 +72,8 @@
     "translation": "книга",
     "example": "Skaitau knygą.",
     "exampleTranslation": "Я читаю книгу.",
-    "symbol": "📖"
+    "symbol": "📖",
+    "audio": "/data/sound/k/knyga.mp3"
   },
   {
     "id": "katė",
@@ -87,7 +91,8 @@
     "translation": "кошка",
     "example": "Katė miega.",
     "exampleTranslation": "Кошка спит.",
-    "symbol": "🐈"
+    "symbol": "🐈",
+    "audio": "/data/sound/k/kate.mp3"
   },
   {
     "id": "šuo",
@@ -105,7 +110,8 @@
     "translation": "собака",
     "example": "Šuo bėga.",
     "exampleTranslation": "Собака бежит.",
-    "symbol": "🐕"
+    "symbol": "🐕",
+    "audio": "/data/sound/s/suo.mp3"
   },
   {
     "id": "saulė",
@@ -123,7 +129,8 @@
     "translation": "солнце",
     "example": "Šiandien šviečia saulė.",
     "exampleTranslation": "Сегодня светит солнце.",
-    "symbol": "☀️"
+    "symbol": "☀️",
+    "audio": "/data/sound/s/saule.mp3"
   },
   {
     "id": "medis",
@@ -141,7 +148,8 @@
     "translation": "дерево",
     "example": "Prie namo auga medis.",
     "exampleTranslation": "Рядом с домом растёт дерево.",
-    "symbol": "🌳"
+    "symbol": "🌳",
+    "audio": "/data/sound/m/medis.mp3"
   },
   {
     "id": "miestas",
@@ -159,7 +167,8 @@
     "translation": "город",
     "example": "Šis miestas yra didelis.",
     "exampleTranslation": "Этот город большой.",
-    "symbol": "🏙️"
+    "symbol": "🏙️",
+    "audio": "/data/sound/m/miestas.mp3"
   },
   {
     "id": "draugas",
@@ -195,7 +204,8 @@
     "translation": "мама",
     "example": "Mano mama dirba.",
     "exampleTranslation": "Моя мама работает.",
-    "symbol": "👩"
+    "symbol": "👩",
+    "audio": "/data/sound/m/mama.mp3"
   },
   {
     "id": "vaikas",
@@ -213,7 +223,8 @@
     "translation": "ребёнок",
     "example": "Vaikas žaidžia.",
     "exampleTranslation": "Ребёнок играет.",
-    "symbol": "🧒"
+    "symbol": "🧒",
+    "audio": "/data/sound/v/vaikas.mp3"
   },
   {
     "id": "mokykla",
@@ -231,7 +242,8 @@
     "translation": "школа",
     "example": "Vaikas eina į mokyklą.",
     "exampleTranslation": "Ребёнок идёт в школу.",
-    "symbol": "🏫"
+    "symbol": "🏫",
+    "audio": "/data/sound/m/mokykla.mp3"
   },
   {
     "id": "diena",
@@ -249,7 +261,8 @@
     "translation": "день",
     "example": "Šiandien graži diena.",
     "exampleTranslation": "Сегодня прекрасный день.",
-    "symbol": "🌤️"
+    "symbol": "🌤️",
+    "audio": "/data/sound/d/diena.mp3"
   },
   {
     "id": "naktis",
@@ -267,7 +280,8 @@
     "translation": "ночь",
     "example": "Naktį aš miegu.",
     "exampleTranslation": "Ночью я сплю.",
-    "symbol": "🌙"
+    "symbol": "🌙",
+    "audio": "/data/sound/n/naktis.mp3"
   },
   {
     "id": "obuolys",
@@ -285,7 +299,8 @@
     "translation": "яблоко",
     "example": "Valgau obuolį.",
     "exampleTranslation": "Я ем яблоко.",
-    "symbol": "🍎"
+    "symbol": "🍎",
+    "audio": "/data/sound/o/obuolys.mp3"
   },
   {
     "id": "pienas",
@@ -303,7 +318,8 @@
     "translation": "молоко",
     "example": "Vaikas geria pieną.",
     "exampleTranslation": "Ребёнок пьёт молоко.",
-    "symbol": "🥛"
+    "symbol": "🥛",
+    "audio": "/data/sound/p/pienas.mp3"
   },
   {
     "id": "automobilis",
@@ -321,7 +337,8 @@
     "translation": "автомобиль",
     "example": "Automobilis stovi prie namo.",
     "exampleTranslation": "Автомобиль стоит возле дома.",
-    "symbol": "🚗"
+    "symbol": "🚗",
+    "audio": "/data/sound/a/automobilis.mp3"
   },
   {
     "id": "langas",
@@ -339,7 +356,8 @@
     "translation": "окно",
     "example": "Atidaryk langą.",
     "exampleTranslation": "Открой окно.",
-    "symbol": "🪟"
+    "symbol": "🪟",
+    "audio": "/data/sound/l/langas.mp3"
   },
   {
     "id": "gėlė",
@@ -357,7 +375,8 @@
     "translation": "цветок",
     "example": "Ši gėlė yra graži.",
     "exampleTranslation": "Этот цветок красивый.",
-    "symbol": "🌷"
+    "symbol": "🌷",
+    "audio": "/data/sound/g/gele.mp3"
   },
   {
     "id": "žmogus",
@@ -374,7 +393,8 @@
     "grammarNote": "Именительный и родительный падежи единственного числа; мужской род.",
     "translation": "человек",
     "example": "Čia gyvena geras žmogus.",
-    "exampleTranslation": "Здесь живёт хороший человек."
+    "exampleTranslation": "Здесь живёт хороший человек.",
+    "audio": "/data/sound/z/zmogus.mp3"
   },
   {
     "id": "moteris",
@@ -391,7 +411,8 @@
     "grammarNote": "Именительный и родительный падежи единственного числа; женский род.",
     "translation": "женщина",
     "example": "Moteris laukia autobuso.",
-    "exampleTranslation": "Женщина ждёт автобус."
+    "exampleTranslation": "Женщина ждёт автобус.",
+    "audio": "/data/sound/m/moteris.mp3"
   },
   {
     "id": "vyras",
@@ -408,7 +429,8 @@
     "grammarNote": "Именительный и родительный падежи единственного числа; мужской род.",
     "translation": "мужчина; муж",
     "example": "Mano vyras dirba mokykloje.",
-    "exampleTranslation": "Мой муж работает в школе."
+    "exampleTranslation": "Мой муж работает в школе.",
+    "audio": "/data/sound/v/vyras.mp3"
   },
   {
     "id": "šeima",
@@ -425,7 +447,8 @@
     "grammarNote": "Именительный и родительный падежи единственного числа; женский род.",
     "translation": "семья",
     "example": "Mano šeima gyvena Vilniuje.",
-    "exampleTranslation": "Моя семья живёт в Вильнюсе."
+    "exampleTranslation": "Моя семья живёт в Вильнюсе.",
+    "audio": "/data/sound/s/seima.mp3"
   },
   {
     "id": "tėvas",
@@ -442,7 +465,8 @@
     "grammarNote": "Именительный и родительный падежи единственного числа; мужской род.",
     "translation": "отец",
     "example": "Tėvas skaito knygą.",
-    "exampleTranslation": "Отец читает книгу."
+    "exampleTranslation": "Отец читает книгу.",
+    "audio": "/data/sound/t/tevas.mp3"
   },
   {
     "id": "sūnus",
@@ -459,7 +483,8 @@
     "grammarNote": "Именительный и родительный падежи единственного числа; мужской род.",
     "translation": "сын",
     "example": "Mano sūnus mokosi.",
-    "exampleTranslation": "Мой сын учится."
+    "exampleTranslation": "Мой сын учится.",
+    "audio": "/data/sound/s/sunus.mp3"
   },
   {
     "id": "duktė",
@@ -476,7 +501,8 @@
     "grammarNote": "Именительный и родительный падежи единственного числа; женский род.",
     "translation": "дочь",
     "example": "Mano duktė jau namie.",
-    "exampleTranslation": "Моя дочь уже дома."
+    "exampleTranslation": "Моя дочь уже дома.",
+    "audio": "/data/sound/d/dukte.mp3"
   },
   {
     "id": "brolis",
@@ -493,7 +519,8 @@
     "grammarNote": "Именительный и родительный падежи единственного числа; мужской род.",
     "translation": "брат",
     "example": "Brolis gamina vakarienę.",
-    "exampleTranslation": "Брат готовит ужин."
+    "exampleTranslation": "Брат готовит ужин.",
+    "audio": "/data/sound/b/brolis.mp3"
   },
   {
     "id": "sesuo",
@@ -510,7 +537,8 @@
     "grammarNote": "Именительный и родительный падежи единственного числа; жен род.",
     "translation": "сестра",
     "example": "Mano sesuo gyvena Kaune.",
-    "exampleTranslation": "Моя сестра живёт в Каунасе."
+    "exampleTranslation": "Моя сестра живёт в Каунасе.",
+    "audio": "/data/sound/s/sesuo.mp3"
   },
   {
     "id": "senelis",
@@ -561,7 +589,8 @@
     "grammarNote": "Именительный и родительный падежи единственного числа; мужской род.",
     "translation": "имя",
     "example": "Koks tavo vardas?",
-    "exampleTranslation": "Как тебя зовут?"
+    "exampleTranslation": "Как тебя зовут?",
+    "audio": "/data/sound/v/vardas.mp3"
   },
   {
     "id": "pavardė",
@@ -578,7 +607,8 @@
     "grammarNote": "Именительный и родительный падежи единственного числа; женский род.",
     "translation": "фамилия",
     "example": "Kokia jūsų pavardė?",
-    "exampleTranslation": "Какая у вас фамилия?"
+    "exampleTranslation": "Какая у вас фамилия?",
+    "audio": "/data/sound/p/pavarde.mp3"
   },
   {
     "id": "amžius",
@@ -595,7 +625,8 @@
     "grammarNote": "Именительный и родительный падежи единственного числа; мужской род.",
     "translation": "возраст",
     "example": "Koks jūsų amžius?",
-    "exampleTranslation": "Какой у вас возраст?"
+    "exampleTranslation": "Какой у вас возраст?",
+    "audio": "/data/sound/a/amzius.mp3"
   },
   {
     "id": "šalis",
@@ -612,7 +643,8 @@
     "grammarNote": "Именительный и родительный падежи единственного числа; женский род.",
     "translation": "страна",
     "example": "Lietuva yra mano šalis.",
-    "exampleTranslation": "Литва — моя страна."
+    "exampleTranslation": "Литва — моя страна.",
+    "audio": "/data/sound/s/salis.mp3"
   },
   {
     "id": "kalba",
@@ -629,7 +661,8 @@
     "grammarNote": "Именительный и родительный падежи единственного числа; женский род.",
     "translation": "язык; речь",
     "example": "Lietuvių kalba man patinka.",
-    "exampleTranslation": "Мне нравится литовский язык."
+    "exampleTranslation": "Мне нравится литовский язык.",
+    "audio": "/data/sound/k/kalba.mp3"
   },
   {
     "id": "darbas",
@@ -646,7 +679,8 @@
     "grammarNote": "Именительный и родительный падежи единственного числа; мужской род.",
     "translation": "работа",
     "example": "Mano darbas prasideda devintą.",
-    "exampleTranslation": "Моя работа начинается в девять."
+    "exampleTranslation": "Моя работа начинается в девять.",
+    "audio": "/data/sound/d/darbas.mp3"
   },
   {
     "id": "gydytojas",
@@ -731,7 +765,8 @@
     "grammarNote": "Именительный и родительный падежи единственного числа; мужской род.",
     "translation": "квартира",
     "example": "Mūsų butas yra mažas.",
-    "exampleTranslation": "Наша квартира маленькая."
+    "exampleTranslation": "Наша квартира маленькая.",
+    "audio": "/data/sound/b/butas.mp3"
   },
   {
     "id": "kambarys",
@@ -748,7 +783,8 @@
     "grammarNote": "Именительный и родительный падежи единственного числа; мужской род.",
     "translation": "комната",
     "example": "Šis kambarys labai šviesus.",
-    "exampleTranslation": "Эта комната очень светлая."
+    "exampleTranslation": "Эта комната очень светлая.",
+    "audio": "/data/sound/k/kambarys.mp3"
   },
   {
     "id": "virtuvė",
@@ -765,7 +801,8 @@
     "grammarNote": "Именительный и родительный падежи единственного числа; женский род.",
     "translation": "кухня",
     "example": "Virtuvėje yra stalas.",
-    "exampleTranslation": "На кухне есть стол."
+    "exampleTranslation": "На кухне есть стол.",
+    "audio": "/data/sound/v/virtuve.mp3"
   },
   {
     "id": "vonia",
@@ -782,7 +819,8 @@
     "grammarNote": "Именительный и родительный падежи единственного числа; женский род.",
     "translation": "ванна",
     "example": "Vonioje yra šilto vandens.",
-    "exampleTranslation": "В ванне есть тёплая вода."
+    "exampleTranslation": "В ванне есть тёплая вода.",
+    "audio": "/data/sound/v/vonia.mp3"
   },
   {
     "id": "durys",
@@ -799,7 +837,8 @@
     "grammarNote": "Именительный и родительный падежи множественного числа; женский род. В указанном значении используется множественное число.",
     "translation": "дверь; двери",
     "example": "Durys yra atviros.",
-    "exampleTranslation": "Дверь открыта."
+    "exampleTranslation": "Дверь открыта.",
+    "audio": "/data/sound/d/durys.mp3"
   },
   {
     "id": "stalas",
@@ -816,7 +855,8 @@
     "grammarNote": "Именительный и родительный падежи единственного числа; мужской род.",
     "translation": "стол",
     "example": "Ant stalo yra knyga.",
-    "exampleTranslation": "На столе лежит книга."
+    "exampleTranslation": "На столе лежит книга.",
+    "audio": "/data/sound/s/stalas.mp3"
   },
   {
     "id": "kėdė",
@@ -833,7 +873,8 @@
     "grammarNote": "Именительный и родительный падежи единственного числа; женский род.",
     "translation": "стул",
     "example": "Prie stalo stovi kėdė.",
-    "exampleTranslation": "У стола стоит стул."
+    "exampleTranslation": "У стола стоит стул.",
+    "audio": "/data/sound/k/kede.mp3"
   },
   {
     "id": "lova",
@@ -850,7 +891,8 @@
     "grammarNote": "Именительный и родительный падежи единственного числа; женский род.",
     "translation": "кровать",
     "example": "Lova stovi prie lango.",
-    "exampleTranslation": "Кровать стоит у окна."
+    "exampleTranslation": "Кровать стоит у окна.",
+    "audio": "/data/sound/l/lova.mp3"
   },
   {
     "id": "spinta",
@@ -867,7 +909,8 @@
     "grammarNote": "Именительный и родительный падежи единственного числа; женский род.",
     "translation": "шкаф",
     "example": "Drabužiai yra spintoje.",
-    "exampleTranslation": "Одежда находится в шкафу."
+    "exampleTranslation": "Одежда находится в шкафу.",
+    "audio": "/data/sound/s/spinta.mp3"
   },
   {
     "id": "raktas",
@@ -884,7 +927,8 @@
     "grammarNote": "Именительный и родительный падежи единственного числа; мужской род.",
     "translation": "ключ",
     "example": "Kur yra mano raktas?",
-    "exampleTranslation": "Где мой ключ?"
+    "exampleTranslation": "Где мой ключ?",
+    "audio": "/data/sound/r/raktas.mp3"
   },
   {
     "id": "telefonas",
@@ -901,7 +945,8 @@
     "grammarNote": "Именительный и родительный падежи единственного числа; мужской род.",
     "translation": "телефон",
     "example": "Mano telefonas neveikia.",
-    "exampleTranslation": "Мой телефон не работает."
+    "exampleTranslation": "Мой телефон не работает.",
+    "audio": "/data/sound/t/telefonas.mp3"
   },
   {
     "id": "kompiuteris",
@@ -918,7 +963,8 @@
     "grammarNote": "Именительный и родительный падежи единственного числа; мужской род.",
     "translation": "компьютер",
     "example": "Man reikia kompiuterio.",
-    "exampleTranslation": "Мне нужен компьютер."
+    "exampleTranslation": "Мне нужен компьютер.",
+    "audio": "/data/sound/k/kompiuteris.mp3"
   },
   {
     "id": "adresas",
@@ -935,7 +981,8 @@
     "grammarNote": "Именительный и родительный падежи единственного числа; мужской род.",
     "translation": "адрес",
     "example": "Parašykite savo adresą.",
-    "exampleTranslation": "Напишите свой адрес."
+    "exampleTranslation": "Напишите свой адрес.",
+    "audio": "/data/sound/a/adresas.mp3"
   },
   {
     "id": "gatvė",
@@ -952,7 +999,8 @@
     "grammarNote": "Именительный и родительный падежи единственного числа; женский род.",
     "translation": "улица",
     "example": "Ši gatvė labai ilga.",
-    "exampleTranslation": "Эта улица очень длинная."
+    "exampleTranslation": "Эта улица очень длинная.",
+    "audio": "/data/sound/g/gatve.mp3"
   },
   {
     "id": "kelias",
@@ -969,7 +1017,8 @@
     "grammarNote": "Именительный и родительный падежи единственного числа; мужской род.",
     "translation": "дорога; дорога, путь",
     "example": "Šis kelias veda į miestą.",
-    "exampleTranslation": "Эта дорога ведёт в город."
+    "exampleTranslation": "Эта дорога ведёт в город.",
+    "audio": "/data/sound/k/kelias.mp3"
   },
   {
     "id": "parduotuvė",
@@ -986,7 +1035,8 @@
     "grammarNote": "Именительный и родительный падежи единственного числа; женский род.",
     "translation": "магазин",
     "example": "Parduotuvė atsidaro aštuntą.",
-    "exampleTranslation": "Магазин открывается в восемь."
+    "exampleTranslation": "Магазин открывается в восемь.",
+    "audio": "/data/sound/p/parduotuve.mp3"
   },
   {
     "id": "turgus",
@@ -1003,7 +1053,8 @@
     "grammarNote": "Именительный и родительный падежи единственного числа; мужской род.",
     "translation": "рынок",
     "example": "Turguje perku daržoves.",
-    "exampleTranslation": "На рынке я покупаю овощи."
+    "exampleTranslation": "На рынке я покупаю овощи.",
+    "audio": "/data/sound/t/turgus.mp3"
   },
   {
     "id": "vaistinė",
@@ -1020,7 +1071,8 @@
     "grammarNote": "Именительный и родительный падежи единственного числа; женский род.",
     "translation": "аптека",
     "example": "Vaistinė yra prie ligoninės.",
-    "exampleTranslation": "Аптека находится рядом с больницей."
+    "exampleTranslation": "Аптека находится рядом с больницей.",
+    "audio": "/data/sound/v/vaistine.mp3"
   },
   {
     "id": "ligoninė",
@@ -1037,7 +1089,8 @@
     "grammarNote": "Именительный и родительный падежи единственного числа; женский род.",
     "translation": "больница",
     "example": "Jis dirba ligoninėje.",
-    "exampleTranslation": "Он работает в больнице."
+    "exampleTranslation": "Он работает в больнице.",
+    "audio": "/data/sound/l/ligonine.mp3"
   },
   {
     "id": "bankas",
@@ -1054,7 +1107,8 @@
     "grammarNote": "Именительный и родительный падежи единственного числа; мужской род.",
     "translation": "банк",
     "example": "Bankas šiandien nedirba.",
-    "exampleTranslation": "Банк сегодня не работает."
+    "exampleTranslation": "Банк сегодня не работает.",
+    "audio": "/data/sound/b/bankas.mp3"
   },
   {
     "id": "paštas",
@@ -1071,7 +1125,8 @@
     "grammarNote": "Именительный и родительный падежи единственного числа; мужской род.",
     "translation": "почта",
     "example": "Paštas yra šalia banko.",
-    "exampleTranslation": "Почта находится рядом с банком."
+    "exampleTranslation": "Почта находится рядом с банком.",
+    "audio": "/data/sound/p/pastas.mp3"
   },
   {
     "id": "kavinė",
@@ -1088,7 +1143,8 @@
     "grammarNote": "Именительный и родительный падежи единственного числа; женский род.",
     "translation": "кафе",
     "example": "Susitinkame kavinėje.",
-    "exampleTranslation": "Мы встречаемся в кафе."
+    "exampleTranslation": "Мы встречаемся в кафе.",
+    "audio": "/data/sound/k/kavine.mp3"
   },
   {
     "id": "restoranas",
@@ -1105,7 +1161,8 @@
     "grammarNote": "Именительный и родительный падежи единственного числа; мужской род.",
     "translation": "ресторан",
     "example": "Restoranas yra miesto centre.",
-    "exampleTranslation": "Ресторан находится в центре города."
+    "exampleTranslation": "Ресторан находится в центре города.",
+    "audio": "/data/sound/r/restoranas.mp3"
   },
   {
     "id": "viešbutis",
@@ -1122,7 +1179,8 @@
     "grammarNote": "Именительный и родительный падежи единственного числа; мужской род.",
     "translation": "гостиница",
     "example": "Mūsų viešbutis yra prie jūros.",
-    "exampleTranslation": "Наша гостиница находится у моря."
+    "exampleTranslation": "Наша гостиница находится у моря.",
+    "audio": "/data/sound/v/viesbutis.mp3"
   },
   {
   "id": "stotis",
@@ -1139,7 +1197,8 @@
   "grammarNote": "Именительный и родительный падежи единственного числа; женский род.",
   "translation": "вокзал; станция",
   "example": "Stotis yra netoli centro.",
-  "exampleTranslation": "Вокзал находится недалеко от центра."
+  "exampleTranslation": "Вокзал находится недалеко от центра.",
+  "audio": "/data/sound/s/stotis.mp3"
   },
   {
   "id": "stotis_verb",
@@ -1155,7 +1214,8 @@
   "grammarNote": "Инфинитив; 3-е лицо настоящего времени; 3-е лицо прошедшего однократного времени. Возвратный глагол.",
   "translation": "встать; вставать",
   "example": "Jis lėtai stojasi nuo kėdės.",
-  "exampleTranslation": "Он медленно встаёт со стула."
+  "exampleTranslation": "Он медленно встаёт со стула.",
+  "audio": "/data/sound/s/stotisverb.mp3"
   },
   {
     "id": "stotelė",
@@ -1172,7 +1232,8 @@
     "grammarNote": "Именительный и родительный падежи единственного числа; женский род.",
     "translation": "остановка",
     "example": "Autobuso stotelė yra čia.",
-    "exampleTranslation": "Автобусная остановка находится здесь."
+    "exampleTranslation": "Автобусная остановка находится здесь.",
+    "audio": "/data/sound/s/stotele.mp3"
   },
   {
     "id": "autobusas",
@@ -1189,7 +1250,8 @@
     "grammarNote": "Именительный и родительный падежи единственного числа; мужской род.",
     "translation": "автобус",
     "example": "Autobusas atvažiuoja laiku.",
-    "exampleTranslation": "Автобус приезжает вовремя."
+    "exampleTranslation": "Автобус приезжает вовремя.",
+    "audio": "/data/sound/a/autobusas.mp3"
   },
   {
     "id": "traukinys",
@@ -1206,7 +1268,8 @@
     "grammarNote": "Именительный и родительный падежи единственного числа; мужской род.",
     "translation": "поезд",
     "example": "Traukinys išvyksta ryte.",
-    "exampleTranslation": "Поезд отправляется утром."
+    "exampleTranslation": "Поезд отправляется утром.",
+    "audio": "/data/sound/t/traukinys.mp3"
   },
   {
     "id": "lėktuvas",
@@ -1223,7 +1286,8 @@
     "grammarNote": "Именительный и родительный падежи единственного числа; мужской род.",
     "translation": "самолёт; самолет",
     "example": "Lėktuvas jau atskrido.",
-    "exampleTranslation": "Самолёт уже прилетел."
+    "exampleTranslation": "Самолёт уже прилетел.",
+    "audio": "/data/sound/l/lektuvas.mp3"
   },
   {
     "id": "dviratis",
@@ -1240,7 +1304,8 @@
     "grammarNote": "Именительный и родительный падежи единственного числа; мужской род.",
     "translation": "велосипед",
     "example": "Į darbą važiuoju dviračiu.",
-    "exampleTranslation": "На работу я езжу на велосипеде."
+    "exampleTranslation": "На работу я езжу на велосипеде.",
+    "audio": "/data/sound/d/dviratis.mp3"
   },
   {
     "id": "bilietas",
@@ -1257,7 +1322,8 @@
     "grammarNote": "Именительный и родительный падежи единственного числа; мужской род.",
     "translation": "билет",
     "example": "Man reikia vieno bilieto.",
-    "exampleTranslation": "Мне нужен один билет."
+    "exampleTranslation": "Мне нужен один билет.",
+    "audio": "/data/sound/b/bilietas.mp3"
   },
   {
     "id": "kelionė",
@@ -1274,7 +1340,8 @@
     "grammarNote": "Именительный и родительный падежи единственного числа; женский род.",
     "translation": "поездка; путешествие",
     "example": "Kelionė buvo trumpa.",
-    "exampleTranslation": "Поездка была короткой."
+    "exampleTranslation": "Поездка была короткой.",
+    "audio": "/data/sound/k/kelione.mp3"
   },
   {
     "id": "maistas",
@@ -1291,7 +1358,8 @@
     "grammarNote": "Именительный и родительный падежи единственного числа; мужской род.",
     "translation": "еда",
     "example": "Maistas labai skanus.",
-    "exampleTranslation": "Еда очень вкусная."
+    "exampleTranslation": "Еда очень вкусная.",
+    "audio": "/data/sound/m/maistas.mp3"
   },
   {
     "id": "mėsa",
@@ -1308,7 +1376,8 @@
     "grammarNote": "Именительный и родительный падежи единственного числа; женский род.",
     "translation": "мясо",
     "example": "Aš nevalgau mėsos.",
-    "exampleTranslation": "Я не ем мясо."
+    "exampleTranslation": "Я не ем мясо.",
+    "audio": "/data/sound/m/mesa.mp3"
   },
   {
     "id": "žuvis",
@@ -1325,7 +1394,8 @@
     "grammarNote": "Именительный и родительный падежи единственного числа; женский род.",
     "translation": "рыба",
     "example": "Šiandien valgome žuvį.",
-    "exampleTranslation": "Сегодня мы едим рыбу."
+    "exampleTranslation": "Сегодня мы едим рыбу.",
+    "audio": "/data/sound/z/zuvis.mp3"
   },
   {
     "id": "kiaušinis",
@@ -1342,7 +1412,8 @@
     "grammarNote": "Именительный и родительный падежи единственного числа; мужской род.",
     "translation": "яйцо",
     "example": "Pusryčiams valgau kiaušinį.",
-    "exampleTranslation": "На завтрак я ем яйцо."
+    "exampleTranslation": "На завтрак я ем яйцо.",
+    "audio": "/data/sound/k/kiausinis.mp3"
   },
   {
     "id": "sūris",
@@ -1359,7 +1430,8 @@
     "grammarNote": "Именительный и родительный падежи единственного числа; мужской род.",
     "translation": "сыр",
     "example": "Perku duonos ir sūrio.",
-    "exampleTranslation": "Я покупаю хлеб и сыр."
+    "exampleTranslation": "Я покупаю хлеб и сыр.",
+    "audio": "/data/sound/s/suris.mp3"
   },
   {
     "id": "sviestas",
@@ -1376,7 +1448,8 @@
     "grammarNote": "Именительный и родительный падежи единственного числа; мужской род.",
     "translation": "сливочное масло",
     "example": "Sviestas yra šaldytuve.",
-    "exampleTranslation": "Масло находится в холодильнике."
+    "exampleTranslation": "Масло находится в холодильнике.",
+    "audio": "/data/sound/s/sviestas.mp3"
   },
   {
     "id": "bulvė",
@@ -1393,7 +1466,8 @@
     "grammarNote": "Именительный и родительный падежи единственного числа; женский род.",
     "translation": "картофелина; картофель",
     "example": "Sriubai reikia bulvių.",
-    "exampleTranslation": "Для супа нужен картофель."
+    "exampleTranslation": "Для супа нужен картофель.",
+    "audio": "/data/sound/b/bulve.mp3"
   },
   {
     "id": "pomidoras",
@@ -1410,7 +1484,8 @@
     "grammarNote": "Именительный и родительный падежи единственного числа; мужской род.",
     "translation": "помидор",
     "example": "Supjaustyk pomidorą.",
-    "exampleTranslation": "Нарежь помидор."
+    "exampleTranslation": "Нарежь помидор.",
+    "audio": "/data/sound/p/pomidoras.mp3"
   },
   {
     "id": "agurkas",
@@ -1427,7 +1502,8 @@
     "grammarNote": "Именительный и родительный падежи единственного числа; мужской род.",
     "translation": "огурец",
     "example": "Agurkas yra žalias.",
-    "exampleTranslation": "Огурец зелёный."
+    "exampleTranslation": "Огурец зелёный.",
+    "audio": "/data/sound/a/agurkas.mp3"
   },
   {
     "id": "vaisius",
@@ -1444,7 +1520,8 @@
     "grammarNote": "Именительный и родительный падежи единственного числа; мужской род.",
     "translation": "фрукт",
     "example": "Obuolys yra vaisius.",
-    "exampleTranslation": "Яблоко — это фрукт."
+    "exampleTranslation": "Яблоко — это фрукт.",
+    "audio": "/data/sound/v/vaisius.mp3"
   },
   {
     "id": "daržovė",
@@ -1461,7 +1538,8 @@
     "grammarNote": "Именительный и родительный падежи единственного числа; женский род.",
     "translation": "овощ",
     "example": "Kasdien valgau daržoves.",
-    "exampleTranslation": "Я каждый день ем овощи."
+    "exampleTranslation": "Я каждый день ем овощи.",
+    "audio": "/data/sound/d/darzove.mp3"
   },
   {
     "id": "cukrus",
@@ -1478,7 +1556,8 @@
     "grammarNote": "Именительный и родительный падежи единственного числа; мужской род.",
     "translation": "сахар",
     "example": "Geriu arbatą be cukraus.",
-    "exampleTranslation": "Я пью чай без сахара."
+    "exampleTranslation": "Я пью чай без сахара.",
+    "audio": "/data/sound/c/cukrus.mp3"
   },
   {
     "id": "druska",
@@ -1495,7 +1574,8 @@
     "grammarNote": "Именительный и родительный падежи единственного числа; женский род.",
     "translation": "соль",
     "example": "Sriubai trūksta druskos.",
-    "exampleTranslation": "В супе не хватает соли."
+    "exampleTranslation": "В супе не хватает соли.",
+    "audio": "/data/sound/d/druska.mp3"
   },
   {
     "id": "arbata",
@@ -1512,7 +1592,8 @@
     "grammarNote": "Именительный и родительный падежи единственного числа; женский род.",
     "translation": "чай",
     "example": "Ar norite arbatos?",
-    "exampleTranslation": "Вы хотите чаю?"
+    "exampleTranslation": "Вы хотите чаю?",
+    "audio": "/data/sound/a/arbata.mp3"
   },
   {
     "id": "kava",
@@ -1529,7 +1610,8 @@
     "grammarNote": "Именительный и родительный падежи единственного числа; женский род.",
     "translation": "кофе",
     "example": "Ryte geriu kavą.",
-    "exampleTranslation": "Утром я пью кофе."
+    "exampleTranslation": "Утром я пью кофе.",
+    "audio": "/data/sound/k/kava.mp3"
   },
   {
     "id": "sultys",
@@ -1546,7 +1628,8 @@
     "grammarNote": "Именительный и родительный падежи множественного числа; женский род. В указанном значении используется множественное число.",
     "translation": "сок",
     "example": "Šios sultys labai saldžios.",
-    "exampleTranslation": "Этот сок очень сладкий."
+    "exampleTranslation": "Этот сок очень сладкий.",
+    "audio": "/data/sound/s/sultys.mp3"
   },
   {
     "id": "sriuba",
@@ -1563,7 +1646,8 @@
     "grammarNote": "Именительный и родительный падежи единственного числа; женский род.",
     "translation": "суп",
     "example": "Sriuba dar karšta.",
-    "exampleTranslation": "Суп ещё горячий."
+    "exampleTranslation": "Суп ещё горячий.",
+    "audio": "/data/sound/s/sriuba.mp3"
   },
   {
     "id": "pusryčiai",
@@ -1580,7 +1664,8 @@
     "grammarNote": "Именительный и родительный падежи множественного числа; мужской род. В указанном значении используется множественное число.",
     "translation": "завтрак",
     "example": "Pusryčiai jau paruošti.",
-    "exampleTranslation": "Завтрак уже готов."
+    "exampleTranslation": "Завтрак уже готов.",
+    "audio": "/data/sound/p/pusryciai.mp3"
   },
   {
     "id": "pietūs",
@@ -1597,7 +1682,8 @@
     "grammarNote": "Именительный и родительный падежи множественного числа; мужской род. В указанном значении используется множественное число.",
     "translation": "обед",
     "example": "Pietūs bus pirmą valandą.",
-    "exampleTranslation": "Обед будет в час."
+    "exampleTranslation": "Обед будет в час.",
+    "audio": "/data/sound/p/pietus.mp3"
   },
   {
     "id": "vakarienė",
@@ -1614,7 +1700,8 @@
     "grammarNote": "Именительный и родительный падежи единственного числа; женский род.",
     "translation": "ужин",
     "example": "Vakarienė bus namie.",
-    "exampleTranslation": "Ужин будет дома."
+    "exampleTranslation": "Ужин будет дома.",
+    "audio": "/data/sound/v/vakariene.mp3"
   },
   {
     "id": "lėkštė",
@@ -1631,7 +1718,8 @@
     "grammarNote": "Именительный и родительный падежи единственного числа; женский род.",
     "translation": "тарелка",
     "example": "Lėkštė yra ant stalo.",
-    "exampleTranslation": "Тарелка стоит на столе."
+    "exampleTranslation": "Тарелка стоит на столе.",
+    "audio": "/data/sound/l/lekste.mp3"
   },
   {
     "id": "puodelis",
@@ -1648,7 +1736,8 @@
     "grammarNote": "Именительный и родительный падежи единственного числа; мужской род.",
     "translation": "чашка",
     "example": "Tai mano puodelis.",
-    "exampleTranslation": "Это моя чашка."
+    "exampleTranslation": "Это моя чашка.",
+    "audio": "/data/sound/p/puodelis.mp3"
   },
   {
     "id": "šaukštas",
@@ -1665,7 +1754,8 @@
     "grammarNote": "Именительный и родительный падежи единственного числа; мужской род.",
     "translation": "ложка",
     "example": "Man reikia šaukšto.",
-    "exampleTranslation": "Мне нужна ложка."
+    "exampleTranslation": "Мне нужна ложка.",
+    "audio": "/data/sound/s/saukstas.mp3"
   },
   {
     "id": "peilis",
@@ -1682,7 +1772,8 @@
     "grammarNote": "Именительный и родительный падежи единственного числа; мужской род.",
     "translation": "нож",
     "example": "Peilis yra virtuvėje.",
-    "exampleTranslation": "Нож находится на кухне."
+    "exampleTranslation": "Нож находится на кухне.",
+    "audio": "/data/sound/p/peilis.mp3"
   },
   {
     "id": "kaina",
@@ -1699,7 +1790,8 @@
     "grammarNote": "Именительный и родительный падежи единственного числа; женский род.",
     "translation": "цена",
     "example": "Kokia šios knygos kaina?",
-    "exampleTranslation": "Какова цена этой книги?"
+    "exampleTranslation": "Какова цена этой книги?",
+    "audio": "/data/sound/k/kaina.mp3"
   },
   {
     "id": "pinigai",
