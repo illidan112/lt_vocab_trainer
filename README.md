@@ -10,7 +10,15 @@ Themes are assigned based on a word's meaning and example sentence. General voca
 
 In the All words tab ("Все слова"), the Themes filter ("Темы") displays words from the selected themes and works alongside search. All themes are selected by default; clearing every checkbox leaves the list empty. Your selection is kept when switching between tabs and word cards until the page is reloaded. The filter works offline after the first load.
 
+## Paired nouns
+
+When the [VDU learner dictionary](https://kalbu.vdu.lt/mokymosi-priemones/tartis/#tarties-zodynas-negimtakalbiams) lists masculine and feminine nouns together for the same meaning, use one card. Keep the masculine ID and `word`. Put both accented nominatives in `displayWord`, masculine first, as in `senẽlis, senẽlė`.
+
+Store the unaccented `nominative` and `genitive` under each of `forms.m` and `forms.f`. Cards show one line per gender. For paired nouns, include `forms.number` only for plurals, with the value `plural`. Other nouns keep their existing fields.
+
 ## Dictionary audio
+
+The “Слушать” button plays the recording specified in the card's `audio` field. Playback starts on demand and stops when the user leaves the card. Repeated presses restart the recording. The service worker can reuse cached audio offline. A short notice distinguishes a missing recording from a playback failure. The app does not use device speech synthesis.
 
 Run the Python 3 downloader from the repository root. It uses the standard library and requests the [VDU learner pronunciation dictionary](https://kalbu.vdu.lt/mokymosi-priemones/tartis/#tarties-zodynas-negimtakalbiams) once per run when there are cards to check.
 

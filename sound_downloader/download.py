@@ -81,6 +81,8 @@ def card_forms(card):
         return (key(forms["conditional1"]),)
     if card["partOfSpeech"] == "verb":
         return tuple(key(forms[name]) for name in ("infinitive", "present3", "past3"))
+    if card["partOfSpeech"] == "noun" and "m" in forms and "f" in forms:
+        return key(forms["m"]["nominative"]), key(forms["f"]["nominative"])
     if forms.get("masculine") and forms.get("feminine"):
         return key(forms["masculine"]), key(forms["feminine"])
     return (key(card["word"]),)

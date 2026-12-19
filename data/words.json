@@ -173,20 +173,25 @@
   {
     "id": "draugas",
     "word": "draugas",
-    "displayWord": "draũgas",
+    "displayWord": "draũgas, draũgė",
     "partOfSpeech": "noun",
     "theme": "relationships-communication",
     "forms": {
-      "nominative": "draugas",
-      "genitive": "draugo",
-      "gender": "m",
-      "number": "singular"
+      "m": {
+        "nominative": "draugas",
+        "genitive": "draugo"
+      },
+      "f": {
+        "nominative": "draugė",
+        "genitive": "draugės"
+      }
     },
-    "grammarNote": "Именительный и родительный падежи единственного числа; мужской род.",
-    "translation": "друг",
+    "grammarNote": "Именительный и родительный падежи единственного числа для мужского и женского рода.",
+    "translation": "друг, подруга",
     "example": "Jis yra mano draugas.",
     "exampleTranslation": "Он мой друг.",
-    "symbol": "🤝"
+    "symbol": "🤝",
+    "audio": "/data/sound/d/draugas.mp3"
   },
   {
     "id": "mama",
@@ -543,36 +548,24 @@
   {
     "id": "senelis",
     "word": "senelis",
-    "displayWord": "senẽlis",
+    "displayWord": "senẽlis, senẽlė",
     "partOfSpeech": "noun",
     "theme": "identity-family",
     "forms": {
-      "nominative": "senelis",
-      "genitive": "senelio",
-      "gender": "m",
-      "number": "singular"
+      "m": {
+        "nominative": "senelis",
+        "genitive": "senelio"
+      },
+      "f": {
+        "nominative": "senelė",
+        "genitive": "senelės"
+      }
     },
-    "grammarNote": "Именительный и родительный падежи единственного числа; мужской род.",
-    "translation": "дедушка",
+    "grammarNote": "Именительный и родительный падежи единственного числа для мужского и женского рода.",
+    "translation": "дедушка, бабушка",
     "example": "Senelis geria arbatą.",
-    "exampleTranslation": "Дедушка пьёт чай."
-  },
-  {
-    "id": "senelė",
-    "word": "senelė",
-    "displayWord": "senẽlė",
-    "partOfSpeech": "noun",
-    "theme": "identity-family",
-    "forms": {
-      "nominative": "senelė",
-      "genitive": "senelės",
-      "gender": "f",
-      "number": "singular"
-    },
-    "grammarNote": "Именительный и родительный падежи единственного числа; женский род.",
-    "translation": "бабушка",
-    "example": "Senelė kepa duoną.",
-    "exampleTranslation": "Бабушка печёт хлеб."
+    "exampleTranslation": "Дедушка пьёт чай.",
+    "audio": "/data/sound/s/senelis.mp3"
   },
   {
     "id": "vardas",
@@ -685,70 +678,90 @@
   {
     "id": "gydytojas",
     "word": "gydytojas",
-    "displayWord": "gýdytojas",
+    "displayWord": "gýdytojas, gýdytoja",
     "partOfSpeech": "noun",
     "theme": "health-hygiene",
     "forms": {
-      "nominative": "gydytojas",
-      "genitive": "gydytojo",
-      "gender": "m",
-      "number": "singular"
+      "m": {
+        "nominative": "gydytojas",
+        "genitive": "gydytojo"
+      },
+      "f": {
+        "nominative": "gydytoja",
+        "genitive": "gydytojos"
+      }
     },
-    "grammarNote": "Именительный и родительный падежи единственного числа; мужской род.",
-    "translation": "врач (мужчина)",
+    "grammarNote": "Именительный и родительный падежи единственного числа для мужского и женского рода.",
+    "translation": "врач",
     "example": "Gydytojas dirba ligoninėje.",
-    "exampleTranslation": "Врач работает в больнице."
+    "exampleTranslation": "Врач работает в больнице.",
+    "audio": "/data/sound/g/gydytojas.mp3"
   },
   {
     "id": "mokytojas",
     "word": "mokytojas",
-    "displayWord": "mókytojas",
+    "displayWord": "mókytojas, mókytoja",
     "partOfSpeech": "noun",
     "theme": "education-science",
     "forms": {
-      "nominative": "mokytojas",
-      "genitive": "mokytojo",
-      "gender": "m",
-      "number": "singular"
+      "m": {
+        "nominative": "mokytojas",
+        "genitive": "mokytojo"
+      },
+      "f": {
+        "nominative": "mokytoja",
+        "genitive": "mokytojos"
+      }
     },
-    "grammarNote": "Именительный и родительный падежи единственного числа; мужской род.",
-    "translation": "учитель (мужчина)",
+    "grammarNote": "Именительный и родительный падежи единственного числа для мужского и женского рода.",
+    "translation": "учитель, учительница",
     "example": "Mokytojas aiškina užduotį.",
-    "exampleTranslation": "Учитель объясняет задание."
+    "exampleTranslation": "Учитель объясняет задание.",
+    "audio": "/data/sound/m/mokytojas.mp3"
   },
   {
     "id": "studentas",
     "word": "studentas",
-    "displayWord": "studeñtas",
+    "displayWord": "studeñtas, studeñtė",
     "partOfSpeech": "noun",
     "theme": "education-science",
     "forms": {
-      "nominative": "studentas",
-      "genitive": "studento",
-      "gender": "m",
-      "number": "singular"
+      "m": {
+        "nominative": "studentas",
+        "genitive": "studento"
+      },
+      "f": {
+        "nominative": "studentė",
+        "genitive": "studentės"
+      }
     },
-    "grammarNote": "Именительный и родительный падежи единственного числа; мужской род.",
-    "translation": "студент",
+    "grammarNote": "Именительный и родительный падежи единственного числа для мужского и женского рода.",
+    "translation": "студент, студентка",
     "example": "Studentas skaito tekstą.",
-    "exampleTranslation": "Студент читает текст."
+    "exampleTranslation": "Студент читает текст.",
+    "audio": "/data/sound/s/studentas.mp3"
   },
   {
     "id": "kaimynas",
     "word": "kaimynas",
-    "displayWord": "kaimýnas",
+    "displayWord": "kaimýnas, kaimýnė",
     "partOfSpeech": "noun",
     "theme": "relationships-communication",
     "forms": {
-      "nominative": "kaimynas",
-      "genitive": "kaimyno",
-      "gender": "m",
-      "number": "singular"
+      "m": {
+        "nominative": "kaimynas",
+        "genitive": "kaimyno"
+      },
+      "f": {
+        "nominative": "kaimynė",
+        "genitive": "kaimynės"
+      }
     },
-    "grammarNote": "Именительный и родительный падежи единственного числа; мужской род.",
-    "translation": "сосед",
+    "grammarNote": "Именительный и родительный падежи единственного числа для мужского и женского рода.",
+    "translation": "сосед, соседка",
     "example": "Kaimynas turi šunį.",
-    "exampleTranslation": "У соседа есть собака."
+    "exampleTranslation": "У соседа есть собака.",
+    "audio": "/data/sound/k/kaimynas.mp3"
   },
   {
     "id": "butas",
@@ -1825,7 +1838,8 @@
     "grammarNote": "Именительный и родительный падежи единственного числа; женский род.",
     "translation": "счёт",
     "example": "Prašau sąskaitos.",
-    "exampleTranslation": "Счёт, пожалуйста."
+    "exampleTranslation": "Счёт, пожалуйста.",
+    "audio": "/data/sound/s/saskaita.mp3"
   },
   {
     "id": "laikas",
@@ -1842,7 +1856,8 @@
     "grammarNote": "Именительный и родительный падежи единственного числа; мужской род.",
     "translation": "время",
     "example": "Dabar neturiu laiko.",
-    "exampleTranslation": "Сейчас у меня нет времени."
+    "exampleTranslation": "Сейчас у меня нет времени.",
+    "audio": "/data/sound/l/laikas.mp3"
   },
   {
     "id": "valanda",
@@ -1859,7 +1874,8 @@
     "grammarNote": "Именительный и родительный падежи единственного числа; женский род.",
     "translation": "час",
     "example": "Susitinkame penktą valandą.",
-    "exampleTranslation": "Мы встречаемся в пять часов."
+    "exampleTranslation": "Мы встречаемся в пять часов.",
+    "audio": "/data/sound/v/valanda.mp3"
   },
   {
     "id": "minutė",
@@ -1876,7 +1892,8 @@
     "grammarNote": "Именительный и родительный падежи единственного числа; женский род.",
     "translation": "минута",
     "example": "Palaukite vieną minutę.",
-    "exampleTranslation": "Подождите одну минуту."
+    "exampleTranslation": "Подождите одну минуту.",
+    "audio": "/data/sound/m/minute.mp3"
   },
   {
     "id": "savaitė",
@@ -1893,7 +1910,8 @@
     "grammarNote": "Именительный и родительный падежи единственного числа; женский род.",
     "translation": "неделя",
     "example": "Šią savaitę dirbu namie.",
-    "exampleTranslation": "На этой неделе я работаю дома."
+    "exampleTranslation": "На этой неделе я работаю дома.",
+    "audio": "/data/sound/s/savaite.mp3"
   },
   {
     "id": "mėnuo",
@@ -1910,7 +1928,8 @@
     "grammarNote": "Именительный и родительный падежи единственного числа; мужской род.",
     "translation": "месяц",
     "example": "Kitą mėnesį važiuosime į Kauną.",
-    "exampleTranslation": "В следующем месяце мы поедем в Каунас."
+    "exampleTranslation": "В следующем месяце мы поедем в Каунас.",
+    "audio": "/data/sound/m/menuo.mp3"
   },
   {
     "id": "metai",
@@ -1927,7 +1946,8 @@
     "grammarNote": "Именительный и родительный падежи множественного числа; мужской род. В указанном значении используется множественное число.",
     "translation": "год; годы",
     "example": "Šie metai buvo geri.",
-    "exampleTranslation": "Этот год был хорошим."
+    "exampleTranslation": "Этот год был хорошим.",
+    "audio": "/data/sound/m/metai.mp3"
   },
   {
     "id": "rytas",
@@ -1944,7 +1964,8 @@
     "grammarNote": "Именительный и родительный падежи единственного числа; мужской род.",
     "translation": "утро",
     "example": "Rytas buvo šaltas.",
-    "exampleTranslation": "Утро было холодным."
+    "exampleTranslation": "Утро было холодным.",
+    "audio": "/data/sound/r/rytas.mp3"
   },
   {
     "id": "vakaras",
@@ -1961,7 +1982,8 @@
     "grammarNote": "Именительный и родительный падежи единственного числа; мужской род.",
     "translation": "вечер",
     "example": "Vakarą praleidžiame namie.",
-    "exampleTranslation": "Мы проводим вечер дома."
+    "exampleTranslation": "Мы проводим вечер дома.",
+    "audio": "/data/sound/v/vakaras.mp3"
   },
   {
     "id": "savaitgalis",
@@ -1978,7 +2000,8 @@
     "grammarNote": "Именительный и родительный падежи единственного числа; мужской род.",
     "translation": "выходные",
     "example": "Savaitgalį važiuosime prie jūros.",
-    "exampleTranslation": "На выходных мы поедем к морю."
+    "exampleTranslation": "На выходных мы поедем к морю.",
+    "audio": "/data/sound/s/savaitgalis.mp3"
   },
   {
     "id": "pavasaris",
@@ -1995,7 +2018,8 @@
     "grammarNote": "Именительный и родительный падежи единственного числа; мужской род.",
     "translation": "весна",
     "example": "Pavasarį žydi gėlės.",
-    "exampleTranslation": "Весной цветут цветы."
+    "exampleTranslation": "Весной цветут цветы.",
+    "audio": "/data/sound/p/pavasaris.mp3"
   },
   {
     "id": "vasara",
@@ -2012,7 +2036,8 @@
     "grammarNote": "Именительный и родительный падежи единственного числа; женский род.",
     "translation": "лето",
     "example": "Vasarą daug keliaujame.",
-    "exampleTranslation": "Летом мы много путешествуем."
+    "exampleTranslation": "Летом мы много путешествуем.",
+    "audio": "/data/sound/v/vasara.mp3"
   },
   {
     "id": "ruduo",
@@ -2029,7 +2054,8 @@
     "grammarNote": "Именительный и родительный падежи единственного числа; мужской род.",
     "translation": "осень",
     "example": "Rudenį dažnai lyja.",
-    "exampleTranslation": "Осенью часто идёт дождь."
+    "exampleTranslation": "Осенью часто идёт дождь.",
+    "audio": "/data/sound/r/ruduo.mp3"
   },
   {
     "id": "žiema",
@@ -2046,7 +2072,8 @@
     "grammarNote": "Именительный и родительный падежи единственного числа; женский род.",
     "translation": "зима",
     "example": "Žiemą čia šalta.",
-    "exampleTranslation": "Зимой здесь холодно."
+    "exampleTranslation": "Зимой здесь холодно.",
+    "audio": "/data/sound/z/ziema.mp3"
   },
   {
     "id": "oras",
@@ -2063,7 +2090,8 @@
     "grammarNote": "Именительный и родительный падежи единственного числа; мужской род.",
     "translation": "погода; воздух; воздух, погода; погода, воздух",
     "example": "Šiandien oras geras.",
-    "exampleTranslation": "Сегодня хорошая погода."
+    "exampleTranslation": "Сегодня хорошая погода.",
+    "audio": "/data/sound/o/oras.mp3"
   },
   {
     "id": "lietus",
@@ -2080,7 +2108,8 @@
     "grammarNote": "Именительный и родительный падежи единственного числа; мужской род.",
     "translation": "дождь",
     "example": "Lauke lyja lietus.",
-    "exampleTranslation": "На улице идёт дождь."
+    "exampleTranslation": "На улице идёт дождь.",
+    "audio": "/data/sound/l/lietus.mp3"
   },
   {
     "id": "sniegas",
@@ -2097,7 +2126,8 @@
     "grammarNote": "Именительный и родительный падежи единственного числа; мужской род.",
     "translation": "снег",
     "example": "Ant žemės yra sniego.",
-    "exampleTranslation": "На земле лежит снег."
+    "exampleTranslation": "На земле лежит снег.",
+    "audio": "/data/sound/s/sniegas.mp3"
   },
   {
     "id": "vėjas",
@@ -2114,7 +2144,8 @@
     "grammarNote": "Именительный и родительный падежи единственного числа; мужской род.",
     "translation": "ветер",
     "example": "Šiandien pučia stiprus vėjas.",
-    "exampleTranslation": "Сегодня дует сильный ветер."
+    "exampleTranslation": "Сегодня дует сильный ветер.",
+    "audio": "/data/sound/v/vejas.mp3"
   },
   {
     "id": "jūra",
@@ -2131,7 +2162,8 @@
     "grammarNote": "Именительный и родительный падежи единственного числа; женский род.",
     "translation": "море",
     "example": "Vasarą važiuojame prie jūros.",
-    "exampleTranslation": "Летом мы ездим к морю."
+    "exampleTranslation": "Летом мы ездим к морю.",
+    "audio": "/data/sound/j/jura.mp3"
   },
   {
     "id": "ežeras",
@@ -2148,7 +2180,8 @@
     "grammarNote": "Именительный и родительный падежи единственного числа; мужской род.",
     "translation": "озеро",
     "example": "Prie miesto yra ežeras.",
-    "exampleTranslation": "Рядом с городом есть озеро."
+    "exampleTranslation": "Рядом с городом есть озеро.",
+    "audio": "/data/sound/e/ezeras.mp3"
   },
   {
     "id": "upė",
@@ -2165,7 +2198,8 @@
     "grammarNote": "Именительный и родительный падежи единственного числа; женский род.",
     "translation": "река",
     "example": "Per miestą teka upė.",
-    "exampleTranslation": "Через город течёт река."
+    "exampleTranslation": "Через город течёт река.",
+    "audio": "/data/sound/u/upe.mp3"
   },
   {
     "id": "miškas",
@@ -2182,7 +2216,8 @@
     "grammarNote": "Именительный и родительный падежи единственного числа; мужской род.",
     "translation": "лес",
     "example": "Miške auga daug medžių.",
-    "exampleTranslation": "В лесу растёт много деревьев."
+    "exampleTranslation": "В лесу растёт много деревьев.",
+    "audio": "/data/sound/m/miskas.mp3"
   },
   {
     "id": "parkas",
@@ -2199,7 +2234,8 @@
     "grammarNote": "Именительный и родительный падежи единственного числа; мужской род.",
     "translation": "парк",
     "example": "Vakare einame į parką.",
-    "exampleTranslation": "Вечером мы идём в парк."
+    "exampleTranslation": "Вечером мы идём в парк.",
+    "audio": "/data/sound/p/parkas.mp3"
   },
   {
     "id": "galva",
@@ -2216,7 +2252,8 @@
     "grammarNote": "Именительный и родительный падежи единственного числа; женский род.",
     "translation": "голова",
     "example": "Man skauda galvą.",
-    "exampleTranslation": "У меня болит голова."
+    "exampleTranslation": "У меня болит голова.",
+    "audio": "/data/sound/g/galva.mp3"
   },
   {
     "id": "ranka",
@@ -2233,7 +2270,8 @@
     "grammarNote": "Именительный и родительный падежи единственного числа; женский род.",
     "translation": "рука",
     "example": "Prieš valgį plauname rankas.",
-    "exampleTranslation": "Перед едой мы моем руки."
+    "exampleTranslation": "Перед едой мы моем руки.",
+    "audio": "/data/sound/r/ranka.mp3"
   },
   {
     "id": "koja",
@@ -2250,7 +2288,8 @@
     "grammarNote": "Именительный и родительный падежи единственного числа; женский род.",
     "translation": "нога",
     "example": "Man skauda koją.",
-    "exampleTranslation": "У меня болит нога."
+    "exampleTranslation": "У меня болит нога.",
+    "audio": "/data/sound/k/koja.mp3"
   },
   {
     "id": "akis",
@@ -2267,7 +2306,8 @@
     "grammarNote": "Именительный и родительный падежи единственного числа; женский род.",
     "translation": "глаз",
     "example": "Mano akys mėlynos.",
-    "exampleTranslation": "У меня голубые глаза."
+    "exampleTranslation": "У меня голубые глаза.",
+    "audio": "/data/sound/a/akis.mp3"
   },
   {
     "id": "ausis",
@@ -2284,7 +2324,8 @@
     "grammarNote": "Именительный и родительный падежи единственного числа; женский род.",
     "translation": "ухо",
     "example": "Vaikui skauda ausį.",
-    "exampleTranslation": "У ребёнка болит ухо."
+    "exampleTranslation": "У ребёнка болит ухо.",
+    "audio": "/data/sound/a/ausis.mp3"
   },
   {
     "id": "dantis",
@@ -2301,7 +2342,8 @@
     "grammarNote": "Именительный и родительный падежи единственного числа; мужской род.",
     "translation": "зуб",
     "example": "Kas rytą valau dantis.",
-    "exampleTranslation": "Каждое утро я чищу зубы."
+    "exampleTranslation": "Каждое утро я чищу зубы.",
+    "audio": "/data/sound/d/dantis.mp3"
   },
   {
     "id": "sveikata",
@@ -2318,7 +2360,8 @@
     "grammarNote": "Именительный и родительный падежи единственного числа; женский род.",
     "translation": "здоровье",
     "example": "Sveikata man labai svarbi.",
-    "exampleTranslation": "Здоровье для меня очень важно."
+    "exampleTranslation": "Здоровье для меня очень важно.",
+    "audio": "/data/sound/s/sveikata.mp3"
   },
   {
     "id": "vaistas",
@@ -2335,7 +2378,8 @@
     "grammarNote": "Именительный и родительный падежи единственного числа; мужской род.",
     "translation": "лекарство; лекарства",
     "example": "Vaistus perku vaistinėje.",
-    "exampleTranslation": "Лекарства я покупаю в аптеке."
+    "exampleTranslation": "Лекарства я покупаю в аптеке.",
+    "audio": "/data/sound/v/vaistas.mp3"
   },
   {
     "id": "būti",
@@ -2367,7 +2411,8 @@
     "grammarNote": "Инфинитив; 3-е лицо настоящего времени; 3-е лицо прошедшего однократного времени.",
     "translation": "иметь; иметь; быть должным",
     "example": "Turiu du bilietus.",
-    "exampleTranslation": "У меня есть два билета."
+    "exampleTranslation": "У меня есть два билета.",
+    "audio": "/data/sound/t/tureti.mp3"
   },
   {
     "id": "gyventi",
@@ -2383,7 +2428,8 @@
     "grammarNote": "Инфинитив; 3-е лицо настоящего времени; 3-е лицо прошедшего однократного времени.",
     "translation": "жить",
     "example": "Gyvenu Vilniuje.",
-    "exampleTranslation": "Я живу в Вильнюсе."
+    "exampleTranslation": "Я живу в Вильнюсе.",
+    "audio": "/data/sound/g/gyventi.mp3"
   },
   {
     "id": "dirbti",
@@ -2399,7 +2445,8 @@
     "grammarNote": "Инфинитив; 3-е лицо настоящего времени; 3-е лицо прошедшего однократного времени.",
     "translation": "работать; работать, трудиться",
     "example": "Dirbu nuo devintos valandos.",
-    "exampleTranslation": "Я работаю с девяти часов."
+    "exampleTranslation": "Я работаю с девяти часов.",
+    "audio": "/data/sound/d/dirbti.mp3"
   },
   {
     "id": "mokytis",
@@ -2415,7 +2462,8 @@
     "grammarNote": "Инфинитив; 3-е лицо настоящего времени; 3-е лицо прошедшего однократного времени. Возвратный глагол.",
     "translation": "учиться; учиться, изучать, заниматься",
     "example": "Mokausi lietuvių kalbos.",
-    "exampleTranslation": "Я учу литовский язык."
+    "exampleTranslation": "Я учу литовский язык.",
+    "audio": "/data/sound/m/mokytis.mp3"
   },
   {
     "id": "kalbėti",
@@ -2431,7 +2479,8 @@
     "grammarNote": "Инфинитив; 3-е лицо настоящего времени; 3-е лицо прошедшего однократного времени.",
     "translation": "говорить, разговаривать (нейтрально: процесс речи; в том числе говорить на каком-либо языке)",
     "example": "Mes kalbame lietuviškai.",
-    "exampleTranslation": "Мы говорим по-литовски."
+    "exampleTranslation": "Мы говорим по-литовски.",
+    "audio": "/data/sound/k/kalbeti.mp3"
   },
   {
     "id": "suprasti",
@@ -2447,7 +2496,8 @@
     "grammarNote": "Инфинитив; 3-е лицо настоящего времени; 3-е лицо прошедшего однократного времени.",
     "translation": "понимать; понять, понимать",
     "example": "Suprantu šį žodį.",
-    "exampleTranslation": "Я понимаю это слово."
+    "exampleTranslation": "Я понимаю это слово.",
+    "audio": "/data/sound/s/suprasti.mp3"
   },
   {
     "id": "žinoti",
@@ -2463,7 +2513,8 @@
     "grammarNote": "Инфинитив; 3-е лицо настоящего времени; 3-е лицо прошедшего однократного времени.",
     "translation": "знать",
     "example": "Žinau tavo adresą.",
-    "exampleTranslation": "Я знаю твой адрес."
+    "exampleTranslation": "Я знаю твой адрес.",
+    "audio": "/data/sound/z/zinoti.mp3"
   },
   {
     "id": "norėti",
@@ -2479,7 +2530,8 @@
     "grammarNote": "Инфинитив; 3-е лицо настоящего времени; 3-е лицо прошедшего однократного времени.",
     "translation": "хотеть",
     "example": "Noriu gerti.",
-    "exampleTranslation": "Я хочу пить."
+    "exampleTranslation": "Я хочу пить.",
+    "audio": "/data/sound/n/noreti.mp3"
   },
   {
     "id": "galėti",
@@ -2495,7 +2547,8 @@
     "grammarNote": "Инфинитив; 3-е лицо настоящего времени; 3-е лицо прошедшего однократного времени.",
     "translation": "мочь",
     "example": "Ar galite padėti?",
-    "exampleTranslation": "Вы можете помочь?"
+    "exampleTranslation": "Вы можете помочь?",
+    "audio": "/data/sound/g/galeti.mp3"
   },
   {
     "id": "eiti",
@@ -2511,7 +2564,8 @@
     "grammarNote": "Инфинитив; 3-е лицо настоящего времени; 3-е лицо прошедшего однократного времени.",
     "translation": "идти",
     "example": "Einu į parduotuvę.",
-    "exampleTranslation": "Я иду в магазин."
+    "exampleTranslation": "Я иду в магазин.",
+    "audio": "/data/sound/e/eiti.mp3"
   },
   {
     "id": "ateiti",
@@ -2527,7 +2581,8 @@
     "grammarNote": "Инфинитив; 3-е лицо настоящего времени; 3-е лицо прошедшего однократного времени.",
     "translation": "прийти",
     "example": "Vytai, rytoj penktą valandą ateik į svečius.",
-    "exampleTranslation": "Витас!"
+    "exampleTranslation": "Витас!",
+    "audio": "/data/sound/a/ateiti.mp3"
   },
   {
     "id": "išeiti",
@@ -2543,7 +2598,8 @@
     "grammarNote": "Инфинитив; 3-е лицо настоящего времени; 3-е лицо прошедшего однократного времени.",
     "translation": "выйти; уйти",
     "example": "Kai išėjau iš namų, pastebėjau, kad pamiršau piniginę.",
-    "exampleTranslation": "Когда я вышел / вышла из дома, обнаружил / обнаружила, что забыл / забыла кошелек."
+    "exampleTranslation": "Когда я вышел / вышла из дома, обнаружил / обнаружила, что забыл / забыла кошелек.",
+    "audio": "/data/sound/i/iseiti.mp3"
   },
   {
     "id": "važiuoti",
@@ -2559,7 +2615,8 @@
     "grammarNote": "Инфинитив; 3-е лицо настоящего времени; 3-е лицо прошедшего однократного времени.",
     "translation": "ехать",
     "example": "Važiuoju į darbą autobusu.",
-    "exampleTranslation": "Я еду на работу на автобусе."
+    "exampleTranslation": "Я еду на работу на автобусе.",
+    "audio": "/data/sound/v/vaziuoti.mp3"
   },
   {
     "id": "atvažiuoti",
@@ -2575,7 +2632,8 @@
     "grammarNote": "Инфинитив; 3-е лицо настоящего времени; 3-е лицо прошедшего однократного времени.",
     "translation": "приехать",
     "example": "Rytoj atvažiuoja svečių.",
-    "exampleTranslation": "Завтра приезжают гости."
+    "exampleTranslation": "Завтра приезжают гости.",
+    "audio": "/data/sound/a/atvaziuoti.mp3"
   },
   {
     "id": "išvažiuoti",
@@ -2591,7 +2649,8 @@
     "grammarNote": "Инфинитив; 3-е лицо настоящего времени; 3-е лицо прошедшего однократного времени.",
     "translation": "уехать; уезжать",
     "example": "Rytoj išvažiuojame į Kauną.",
-    "exampleTranslation": "Завтра мы уезжаем в Каунас."
+    "exampleTranslation": "Завтра мы уезжаем в Каунас.",
+    "audio": "/data/sound/i/isvaziuoti.mp3"
   },
   {
     "id": "grįžti",
@@ -2607,7 +2666,8 @@
     "grammarNote": "Инфинитив; 3-е лицо настоящего времени; 3-е лицо прошедшего однократного времени.",
     "translation": "возвращаться; вернуться; вернуться, возвращаться",
     "example": "Grįžtu namo vakare.",
-    "exampleTranslation": "Я возвращаюсь домой вечером."
+    "exampleTranslation": "Я возвращаюсь домой вечером.",
+    "audio": "/data/sound/g/grizti.mp3"
   },
   {
     "id": "keliauti",
@@ -2623,7 +2683,8 @@
     "grammarNote": "Инфинитив; 3-е лицо настоящего времени; 3-е лицо прошедшего однократного времени.",
     "translation": "путешествовать; путешествовать, странствовать, ездить",
     "example": "Vasarą daug keliaujame.",
-    "exampleTranslation": "Летом мы много путешествуем."
+    "exampleTranslation": "Летом мы много путешествуем.",
+    "audio": "/data/sound/k/keliauti.mp3"
   },
   {
     "id": "vaikščioti",
@@ -2639,7 +2700,8 @@
     "grammarNote": "Инфинитив; 3-е лицо настоящего времени; 3-е лицо прошедшего однократного времени.",
     "translation": "гулять; ходить; ходить; гулять",
     "example": "Mėgstu vaikščioti parke.",
-    "exampleTranslation": "Я люблю гулять в парке."
+    "exampleTranslation": "Я люблю гулять в парке.",
+    "audio": "/data/sound/v/vaikscioti.mp3"
   },
   {
     "id": "bėgti",
@@ -2655,7 +2717,8 @@
     "grammarNote": "Инфинитив; 3-е лицо настоящего времени; 3-е лицо прошедшего однократного времени.",
     "translation": "бежать",
     "example": "Vaikas bėga į kiemą.",
-    "exampleTranslation": "Ребёнок бежит во двор."
+    "exampleTranslation": "Ребёнок бежит во двор.",
+    "audio": "/data/sound/b/begti.mp3"
   },
   {
     "id": "laukti",
@@ -2671,7 +2734,8 @@
     "grammarNote": "Инфинитив; 3-е лицо настоящего времени; 3-е лицо прошедшего однократного времени.",
     "translation": "ждать; ждать, ожидать",
     "example": "Laukiu autobuso.",
-    "exampleTranslation": "Я жду автобус."
+    "exampleTranslation": "Я жду автобус.",
+    "audio": "/data/sound/l/laukti.mp3"
   },
   {
     "id": "sėdėti",
@@ -2687,7 +2751,8 @@
     "grammarNote": "Инфинитив; 3-е лицо настоящего времени; 3-е лицо прошедшего однократного времени.",
     "translation": "сидеть",
     "example": "Sėdžiu prie lango.",
-    "exampleTranslation": "Я сижу у окна."
+    "exampleTranslation": "Я сижу у окна.",
+    "audio": "/data/sound/s/sedeti.mp3"
   },
   {
     "id": "stovėti",
@@ -2703,7 +2768,8 @@
     "grammarNote": "Инфинитив; 3-е лицо настоящего времени; 3-е лицо прошедшего однократного времени.",
     "translation": "стоять",
     "example": "Automobilis stovi kieme.",
-    "exampleTranslation": "Машина стоит во дворе."
+    "exampleTranslation": "Машина стоит во дворе.",
+    "audio": "/data/sound/s/stoveti.mp3"
   },
   {
     "id": "gulėti",
@@ -2719,7 +2785,8 @@
     "grammarNote": "Инфинитив; 3-е лицо настоящего времени; 3-е лицо прошедшего однократного времени.",
     "translation": "лежать",
     "example": "Knyga guli ant stalo.",
-    "exampleTranslation": "Книга лежит на столе."
+    "exampleTranslation": "Книга лежит на столе.",
+    "audio": "/data/sound/g/guleti.mp3"
   },
   {
     "id": "miegoti",
@@ -2735,7 +2802,8 @@
     "grammarNote": "Инфинитив; 3-е лицо настоящего времени; 3-е лицо прошедшего однократного времени.",
     "translation": "спать",
     "example": "Vaikas jau miega.",
-    "exampleTranslation": "Ребёнок уже спит."
+    "exampleTranslation": "Ребёнок уже спит.",
+    "audio": "/data/sound/m/miegoti.mp3"
   },
   {
     "id": "atsikelti",
@@ -2751,7 +2819,8 @@
     "grammarNote": "Инфинитив; 3-е лицо настоящего времени; 3-е лицо прошедшего однократного времени. Возвратный глагол.",
     "translation": "вставать (после сна)",
     "example": "Atsikeliu septintą valandą.",
-    "exampleTranslation": "Я встаю в семь часов."
+    "exampleTranslation": "Я встаю в семь часов.",
+    "audio": "/data/sound/a/atsikelti.mp3"
   },
   {
     "id": "valgyti",
@@ -2767,7 +2836,8 @@
     "grammarNote": "Инфинитив; 3-е лицо настоящего времени; 3-е лицо прошедшего однократного времени.",
     "translation": "есть; кушать; есть, кушать",
     "example": "Valgau sriubą.",
-    "exampleTranslation": "Я ем суп."
+    "exampleTranslation": "Я ем суп.",
+    "audio": "/data/sound/v/valgyti.mp3"
   },
   {
     "id": "gerti",
@@ -2783,7 +2853,8 @@
     "grammarNote": "Инфинитив; 3-е лицо настоящего времени; 3-е лицо прошедшего однократного времени.",
     "translation": "пить",
     "example": "Geriu vandenį.",
-    "exampleTranslation": "Я пью воду."
+    "exampleTranslation": "Я пью воду.",
+    "audio": "/data/sound/g/gerti.mp3"
   },
   {
     "id": "gaminti",
@@ -2799,7 +2870,8 @@
     "grammarNote": "Инфинитив; 3-е лицо настоящего времени; 3-е лицо прошедшего однократного времени.",
     "translation": "готовить; изготавливать; производить, изготовлять, готовить, приготовлять",
     "example": "Gaminu vakarienę.",
-    "exampleTranslation": "Я готовлю ужин."
+    "exampleTranslation": "Я готовлю ужин.",
+    "audio": "/data/sound/g/gaminti.mp3"
   },
   {
     "id": "virti",
@@ -2815,7 +2887,8 @@
     "grammarNote": "Инфинитив; 3-е лицо настоящего времени; 3-е лицо прошедшего однократного времени.",
     "translation": "варить; кипеть; кипеть; варить",
     "example": "Verdu sriubą.",
-    "exampleTranslation": "Я варю суп."
+    "exampleTranslation": "Я варю суп.",
+    "audio": "/data/sound/v/virti.mp3"
   },
   {
     "id": "kepti",
@@ -2831,7 +2904,8 @@
     "grammarNote": "Инфинитив; 3-е лицо настоящего времени; 3-е лицо прошедшего однократного времени.",
     "translation": "печь; жарить; печь, жарить",
     "example": "Mama kepa duoną.",
-    "exampleTranslation": "Мама печёт хлеб."
+    "exampleTranslation": "Мама печёт хлеб.",
+    "audio": "/data/sound/k/kepti.mp3"
   },
   {
     "id": "pirkti",
@@ -2847,7 +2921,8 @@
     "grammarNote": "Инфинитив; 3-е лицо настоящего времени; 3-е лицо прошедшего однократного времени.",
     "translation": "покупать; купить, покупать",
     "example": "Perku pieną ir duoną.",
-    "exampleTranslation": "Я покупаю молоко и хлеб."
+    "exampleTranslation": "Я покупаю молоко и хлеб.",
+    "audio": "/data/sound/p/pirkti.mp3"
   },
   {
     "id": "parduoti",
@@ -2863,7 +2938,8 @@
     "grammarNote": "Инфинитив; 3-е лицо настоящего времени; 3-е лицо прошедшего однократного времени.",
     "translation": "продавать; продать; продать, продавать",
     "example": "Parduotuvėje parduoda duoną.",
-    "exampleTranslation": "В магазине продают хлеб."
+    "exampleTranslation": "В магазине продают хлеб.",
+    "audio": "/data/sound/p/parduoti.mp3"
   },
   {
     "id": "mokėti",
@@ -2879,7 +2955,8 @@
     "grammarNote": "Инфинитив; 3-е лицо настоящего времени; 3-е лицо прошедшего однократного времени.",
     "translation": "платить; уметь; знать, уметь; платить, уплачивать",
     "example": "Už bilietą moku du eurus.",
-    "exampleTranslation": "За билет я плачу два евро."
+    "exampleTranslation": "За билет я плачу два евро.",
+    "audio": "/data/sound/m/moketi.mp3"
   },
   {
     "id": "kainuoti",
@@ -2895,7 +2972,8 @@
     "grammarNote": "Инфинитив; 3-е лицо настоящего времени; 3-е лицо прошедшего однократного времени.",
     "translation": "стоить",
     "example": "Kiek kainuoja bilietas?",
-    "exampleTranslation": "Сколько стоит билет?"
+    "exampleTranslation": "Сколько стоит билет?",
+    "audio": "/data/sound/k/kainuoti.mp3"
   },
   {
     "id": "imti",
@@ -2911,7 +2989,8 @@
     "grammarNote": "Инфинитив; 3-е лицо настоящего времени; 3-е лицо прошедшего однократного времени.",
     "translation": "брать",
     "example": "Imu knygą nuo stalo.",
-    "exampleTranslation": "Я беру книгу со стола."
+    "exampleTranslation": "Я беру книгу со стола.",
+    "audio": "/data/sound/i/imti.mp3"
   },
   {
     "id": "duoti",
@@ -2927,7 +3006,8 @@
     "grammarNote": "Инфинитив; 3-е лицо настоящего времени; 3-е лицо прошедшего однократного времени.",
     "translation": "давать; дать; дать, давать",
     "example": "Duodu vaikui obuolį.",
-    "exampleTranslation": "Я даю ребёнку яблоко."
+    "exampleTranslation": "Я даю ребёнку яблоко.",
+    "audio": "/data/sound/d/duoti.mp3"
   },
   {
     "id": "dėti",
@@ -2943,7 +3023,8 @@
     "grammarNote": "Инфинитив; 3-е лицо настоящего времени; 3-е лицо прошедшего однократного времени.",
     "translation": "класть; ставить",
     "example": "Dedu knygą ant stalo.",
-    "exampleTranslation": "Я кладу книгу на стол."
+    "exampleTranslation": "Я кладу книгу на стол.",
+    "audio": "/data/sound/d/deti.mp3"
   },
   {
     "id": "nešti",
@@ -2959,7 +3040,8 @@
     "grammarNote": "Инфинитив; 3-е лицо настоящего времени; 3-е лицо прошедшего однократного времени.",
     "translation": "нести",
     "example": "Nešu krepšį namo.",
-    "exampleTranslation": "Я несу сумку домой."
+    "exampleTranslation": "Я несу сумку домой.",
+    "audio": "/data/sound/n/nesti.mp3"
   },
   {
     "id": "ieškoti",
@@ -2975,7 +3057,8 @@
     "grammarNote": "Инфинитив; 3-е лицо настоящего времени; 3-е лицо прошедшего однократного времени.",
     "translation": "искать",
     "example": "Ieškau savo rakto.",
-    "exampleTranslation": "Я ищу свой ключ."
+    "exampleTranslation": "Я ищу свой ключ.",
+    "audio": "/data/sound/i/ieskoti.mp3"
   },
   {
     "id": "rasti",
@@ -2991,7 +3074,8 @@
     "grammarNote": "Инфинитив; 3-е лицо настоящего времени; 3-е лицо прошедшего однократного времени.",
     "translation": "найти; находить; найти, находить",
     "example": "Radau savo telefoną.",
-    "exampleTranslation": "Я нашёл свой телефон."
+    "exampleTranslation": "Я нашёл свой телефон.",
+    "audio": "/data/sound/r/rasti.mp3"
   },
   {
     "id": "matyti",
@@ -3007,7 +3091,8 @@
     "grammarNote": "Инфинитив; 3-е лицо настоящего времени; 3-е лицо прошедшего однократного времени.",
     "translation": "видеть",
     "example": "Pro langą matau parką.",
-    "exampleTranslation": "Из окна я вижу парк."
+    "exampleTranslation": "Из окна я вижу парк.",
+    "audio": "/data/sound/m/matyti.mp3"
   },
   {
     "id": "žiūrėti",
@@ -3023,7 +3108,8 @@
     "grammarNote": "Инфинитив; 3-е лицо настоящего времени; 3-е лицо прошедшего однократного времени.",
     "translation": "смотреть; смотреть, глядеть",
     "example": "Žiūrime filmą.",
-    "exampleTranslation": "Мы смотрим фильм."
+    "exampleTranslation": "Мы смотрим фильм.",
+    "audio": "/data/sound/z/ziureti.mp3"
   },
   {
     "id": "girdėti",
@@ -3039,7 +3125,8 @@
     "grammarNote": "Инфинитив; 3-е лицо настоящего времени; 3-е лицо прошедшего однократного времени.",
     "translation": "слышать",
     "example": "Girdžiu muziką.",
-    "exampleTranslation": "Я слышу музыку."
+    "exampleTranslation": "Я слышу музыку.",
+    "audio": "/data/sound/g/girdeti.mp3"
   },
   {
     "id": "klausyti",
@@ -3055,7 +3142,8 @@
     "grammarNote": "Инфинитив; 3-е лицо настоящего времени; 3-е лицо прошедшего однократного времени.",
     "translation": "слушать; слушать; слушаться",
     "example": "Klausau muzikos.",
-    "exampleTranslation": "Я слушаю музыку."
+    "exampleTranslation": "Я слушаю музыку.",
+    "audio": "/data/sound/k/klausyti.mp3"
   },
   {
     "id": "skaityti",
@@ -3071,7 +3159,8 @@
     "grammarNote": "Инфинитив; 3-е лицо настоящего времени; 3-е лицо прошедшего однократного времени.",
     "translation": "читать",
     "example": "Vakare skaitau knygą.",
-    "exampleTranslation": "Вечером я читаю книгу."
+    "exampleTranslation": "Вечером я читаю книгу.",
+    "audio": "/data/sound/s/skaityti.mp3"
   },
   {
     "id": "rašyti",
@@ -3087,7 +3176,8 @@
     "grammarNote": "Инфинитив; 3-е лицо настоящего времени; 3-е лицо прошедшего однократного времени.",
     "translation": "писать",
     "example": "Rašau laišką draugui.",
-    "exampleTranslation": "Я пишу письмо другу."
+    "exampleTranslation": "Я пишу письмо другу.",
+    "audio": "/data/sound/r/rasyti.mp3"
   },
   {
     "id": "klausti",
@@ -3103,7 +3193,8 @@
     "grammarNote": "Инфинитив; 3-е лицо настоящего времени; 3-е лицо прошедшего однократного времени.",
     "translation": "спрашивать",
     "example": "Klausiu mokytojo.",
-    "exampleTranslation": "Я спрашиваю учителя."
+    "exampleTranslation": "Я спрашиваю учителя.",
+    "audio": "/data/sound/k/klausti.mp3"
   },
   {
     "id": "atsakyti",
@@ -3119,7 +3210,8 @@
     "grammarNote": "Инфинитив; 3-е лицо настоящего времени; 3-е лицо прошедшего однократного времени.",
     "translation": "отвечать; ответить; ответить, отвечать",
     "example": "Atsakau į klausimą.",
-    "exampleTranslation": "Я отвечаю на вопрос."
+    "exampleTranslation": "Я отвечаю на вопрос.",
+    "audio": "/data/sound/a/atsakyti.mp3"
   },
   {
     "id": "sakyti",
@@ -3135,7 +3227,8 @@
     "grammarNote": "Инфинитив; 3-е лицо настоящего времени; 3-е лицо прошедшего однократного времени.",
     "translation": "говорить, высказывать, сообщать что-либо (акцент на содержании: конкретные слова, мысль, сообщение)",
     "example": "Jis sako tiesą.",
-    "exampleTranslation": "Он говорит правду."
+    "exampleTranslation": "Он говорит правду.",
+    "audio": "/data/sound/s/sakyti.mp3"
   },
   {
     "id": "pasakoti",
@@ -3151,7 +3244,8 @@
     "grammarNote": "Инфинитив; 3-е лицо настоящего времени; 3-е лицо прошедшего однократного времени.",
     "translation": "рассказывать; рассказывать, повествовать",
     "example": "Ji pasakoja apie kelionę.",
-    "exampleTranslation": "Она рассказывает о поездке."
+    "exampleTranslation": "Она рассказывает о поездке.",
+    "audio": "/data/sound/p/pasakoti.mp3"
   },
   {
     "id": "skambinti",
@@ -3167,7 +3261,8 @@
     "grammarNote": "Инфинитив; 3-е лицо настоящего времени; 3-е лицо прошедшего однократного времени.",
     "translation": "звонить",
     "example": "Skambinu mamai.",
-    "exampleTranslation": "Я звоню маме."
+    "exampleTranslation": "Я звоню маме.",
+    "audio": "/data/sound/s/skambinti.mp3"
   },
   {
     "id": "prašyti",
@@ -3183,7 +3278,8 @@
     "grammarNote": "Инфинитив; 3-е лицо настоящего времени; 3-е лицо прошедшего однократного времени.",
     "translation": "просить",
     "example": "Prašau pagalbos.",
-    "exampleTranslation": "Я прошу помощи."
+    "exampleTranslation": "Я прошу помощи.",
+    "audio": "/data/sound/p/prasyti.mp3"
   },
   {
     "id": "padėti",
@@ -3199,7 +3295,8 @@
     "grammarNote": "Инфинитив; 3-е лицо настоящего времени; 3-е лицо прошедшего однократного времени.",
     "translation": "помочь; помогать; положить; поставить",
     "example": "Ant stalo šeimininkė padėjo daug patiekalų.",
-    "exampleTranslation": "Хозяйка на стол поставила много блюд."
+    "exampleTranslation": "Хозяйка на стол поставила много блюд.",
+    "audio": "/data/sound/p/padeti.mp3"
   },
   {
     "id": "pradėti",
@@ -3215,7 +3312,8 @@
     "grammarNote": "Инфинитив; 3-е лицо настоящего времени; 3-е лицо прошедшего однократного времени.",
     "translation": "начинать; начать; начать, начинать",
     "example": "Pradedu darbą devintą.",
-    "exampleTranslation": "Я начинаю работу в девять."
+    "exampleTranslation": "Я начинаю работу в девять.",
+    "audio": "/data/sound/p/pradeti.mp3"
   },
   {
     "id": "baigti",
@@ -3231,7 +3329,8 @@
     "grammarNote": "Инфинитив; 3-е лицо настоящего времени; 3-е лицо прошедшего однократного времени.",
     "translation": "заканчивать; закончить; кончить, кончать, завершить, завершать",
     "example": "Baigiu darbą penktą.",
-    "exampleTranslation": "Я заканчиваю работу в пять."
+    "exampleTranslation": "Я заканчиваю работу в пять.",
+    "audio": "/data/sound/b/baigti.mp3"
   },
   {
     "id": "atidaryti",
@@ -3247,7 +3346,8 @@
     "grammarNote": "Инфинитив; 3-е лицо настоящего времени; 3-е лицо прошедшего однократного времени.",
     "translation": "открыть; открывать",
     "example": "Atidarykite langą!",
-    "exampleTranslation": "Откройте окно!"
+    "exampleTranslation": "Откройте окно!",
+    "audio": "/data/sound/a/atidaryti.mp3"
   },
   {
     "id": "uždaryti",
@@ -3263,7 +3363,8 @@
     "grammarNote": "Инфинитив; 3-е лицо настоящего времени; 3-е лицо прошедшего однократного времени.",
     "translation": "закрыть; закрывать",
     "example": "Uždarykite langą!",
-    "exampleTranslation": "Закройте окно!"
+    "exampleTranslation": "Закройте окно!",
+    "audio": "/data/sound/u/uzdaryti.mp3"
   },
   {
     "id": "plauti",
@@ -3279,7 +3380,8 @@
     "grammarNote": "Инфинитив; 3-е лицо настоящего времени; 3-е лицо прошедшего однократного времени.",
     "translation": "мыть; мыть, умывать",
     "example": "Plaunu rankas.",
-    "exampleTranslation": "Я мою руки."
+    "exampleTranslation": "Я мою руки.",
+    "audio": "/data/sound/p/plauti.mp3"
   },
   {
     "id": "valyti",
@@ -3295,7 +3397,8 @@
     "grammarNote": "Инфинитив; 3-е лицо настоящего времени; 3-е лицо прошедшего однократного времени.",
     "translation": "чистить; убирать; чистить, очищать, убирать",
     "example": "Ryte valau dantis.",
-    "exampleTranslation": "Утром я чищу зубы."
+    "exampleTranslation": "Утром я чищу зубы.",
+    "audio": "/data/sound/v/valyti.mp3"
   },
   {
     "id": "rengtis",
@@ -3311,7 +3414,8 @@
     "grammarNote": "Инфинитив; 3-е лицо настоящего времени; 3-е лицо прошедшего однократного времени. Возвратный глагол.",
     "translation": "одеваться; собираться; надевать, раздевать",
     "example": "Vaikas rengiasi pats.",
-    "exampleTranslation": "Ребёнок одевается сам."
+    "exampleTranslation": "Ребёнок одевается сам.",
+    "audio": "/data/sound/r/rengtis.mp3"
   },
   {
     "id": "ilsėtis",
@@ -3327,7 +3431,8 @@
     "grammarNote": "Инфинитив; 3-е лицо настоящего времени; 3-е лицо прошедшего однократного времени. Возвратный глагол.",
     "translation": "отдыхать",
     "example": "Sekmadienį ilsiuosi.",
-    "exampleTranslation": "В воскресенье я отдыхаю."
+    "exampleTranslation": "В воскресенье я отдыхаю.",
+    "audio": "/data/sound/i/ilsetis.mp3"
   },
   {
     "id": "žaisti",
@@ -3343,7 +3448,8 @@
     "grammarNote": "Инфинитив; 3-е лицо настоящего времени; 3-е лицо прошедшего однократного времени.",
     "translation": "играть",
     "example": "Vaikai žaidžia kieme.",
-    "exampleTranslation": "Дети играют во дворе."
+    "exampleTranslation": "Дети играют во дворе.",
+    "audio": "/data/sound/z/zaisti.mp3"
   },
   {
     "id": "sportuoti",
@@ -3359,7 +3465,8 @@
     "grammarNote": "Инфинитив; 3-е лицо настоящего времени; 3-е лицо прошедшего однократного времени.",
     "translation": "заниматься спортом",
     "example": "Sportuoju tris kartus per savaitę.",
-    "exampleTranslation": "Я занимаюсь спортом три раза в неделю."
+    "exampleTranslation": "Я занимаюсь спортом три раза в неделю.",
+    "audio": "/data/sound/s/sportuoti.mp3"
   },
   {
     "id": "patikti",
@@ -7567,17 +7674,21 @@
   {
     "id": "darbuotojas",
     "word": "darbuotojas",
-    "displayWord": "darbúotojas",
+    "displayWord": "darbúotojas, darbúotoja",
     "partOfSpeech": "noun",
     "theme": "daily-life",
     "forms": {
-      "nominative": "darbuotojas",
-      "genitive": "darbuotojo",
-      "gender": "m",
-      "number": "singular"
+      "m": {
+        "nominative": "darbuotojas",
+        "genitive": "darbuotojo"
+      },
+      "f": {
+        "nominative": "darbuotoja",
+        "genitive": "darbuotojos"
+      }
     },
-    "grammarNote": "Именительный и родительный падежи единственного числа; мужской род.",
-    "translation": "работник",
+    "grammarNote": "Именительный и родительный падежи единственного числа для мужского и женского рода.",
+    "translation": "работник, работница",
     "example": "Geras darbuotojas.",
     "exampleTranslation": "Хороший работник."
   },
@@ -13425,17 +13536,21 @@
   {
     "id": "ligonis",
     "word": "ligonis",
-    "displayWord": "ligónis",
+    "displayWord": "ligónis, ligónė",
     "partOfSpeech": "noun",
     "theme": "health-hygiene",
     "forms": {
-      "nominative": "ligonis",
-      "genitive": "ligonio",
-      "gender": "m",
-      "number": "singular"
+      "m": {
+        "nominative": "ligonis",
+        "genitive": "ligonio"
+      },
+      "f": {
+        "nominative": "ligonė",
+        "genitive": "ligonės"
+      }
     },
-    "grammarNote": "Именительный и родительный падежи единственного числа; мужской род.",
-    "translation": "больной, пациент",
+    "grammarNote": "Именительный и родительный падежи единственного числа для мужского и женского рода.",
+    "translation": "больной, больная; пациент, пациентка",
     "example": "Ligonis guli lovoje.",
     "exampleTranslation": "Больной лежит в кровати."
   },
@@ -31246,17 +31361,21 @@
   {
     "id": "vadovas",
     "word": "vadovas",
-    "displayWord": "vadõvas",
+    "displayWord": "vadõvas, vadõvė",
     "partOfSpeech": "noun",
     "theme": "relationships-communication",
     "forms": {
-      "nominative": "vadovas",
-      "genitive": "vadovo",
-      "gender": "m",
-      "number": "singular"
+      "m": {
+        "nominative": "vadovas",
+        "genitive": "vadovo"
+      },
+      "f": {
+        "nominative": "vadovė",
+        "genitive": "vadovės"
+      }
     },
-    "grammarNote": "Именительный и родительный падежи единственного числа; мужской род.",
-    "translation": "руководитель",
+    "grammarNote": "Именительный и родительный падежи единственного числа для мужского и женского рода.",
+    "translation": "руководитель, руководительница",
     "example": "Įmonės vadovas.",
     "exampleTranslation": "Руководитель компании."
   },
@@ -36605,17 +36724,21 @@
   {
     "id": "mokinys",
     "word": "mokinys",
-    "displayWord": "mokinỹs",
+    "displayWord": "mokinỹs, mokinė̃",
     "partOfSpeech": "noun",
     "theme": "identity-family",
     "forms": {
-      "nominative": "mokinys",
-      "genitive": "mokinio",
-      "gender": "m",
-      "number": "singular"
+      "m": {
+        "nominative": "mokinys",
+        "genitive": "mokinio"
+      },
+      "f": {
+        "nominative": "mokinė",
+        "genitive": "mokinės"
+      }
     },
-    "grammarNote": "Именительный и родительный падежи единственного числа; мужской род.",
-    "translation": "ученик",
+    "grammarNote": "Именительный и родительный падежи единственного числа для мужского и женского рода.",
+    "translation": "ученик, ученица",
     "example": "Mokinys skaito knygą.",
     "exampleTranslation": "Ученик читает книгу.",
     "symbol": "🎒"
@@ -36623,17 +36746,21 @@
   {
     "id": "pardavėjas",
     "word": "pardavėjas",
-    "displayWord": "pardavė́jas",
+    "displayWord": "pardavė́jas, pardavė́ja",
     "partOfSpeech": "noun",
     "theme": "shopping-trade",
     "forms": {
-      "nominative": "pardavėjas",
-      "genitive": "pardavėjo",
-      "gender": "m",
-      "number": "singular"
+      "m": {
+        "nominative": "pardavėjas",
+        "genitive": "pardavėjo"
+      },
+      "f": {
+        "nominative": "pardavėja",
+        "genitive": "pardavėjos"
+      }
     },
-    "grammarNote": "Именительный и родительный падежи единственного числа; мужской род.",
-    "translation": "продавец",
+    "grammarNote": "Именительный и родительный падежи единственного числа для мужского и женского рода.",
+    "translation": "продавец, продавщица",
     "example": "Pardavėjas padėjo išsirinkti batus.",
     "exampleTranslation": "Продавец помог выбрать обувь.",
     "symbol": "🛍️"
@@ -36641,16 +36768,20 @@
   {
     "id": "vairuotojas",
     "word": "vairuotojas",
-    "displayWord": "vairúotojas",
+    "displayWord": "vairúotojas, vairúotoja",
     "partOfSpeech": "noun",
     "theme": "travel-transport",
     "forms": {
-      "nominative": "vairuotojas",
-      "genitive": "vairuotojo",
-      "gender": "m",
-      "number": "singular"
+      "m": {
+        "nominative": "vairuotojas",
+        "genitive": "vairuotojo"
+      },
+      "f": {
+        "nominative": "vairuotoja",
+        "genitive": "vairuotojos"
+      }
     },
-    "grammarNote": "Именительный и родительный падежи единственного числа; мужской род.",
+    "grammarNote": "Именительный и родительный падежи единственного числа для мужского и женского рода.",
     "translation": "водитель",
     "example": "Vairuotojas sustabdė autobusą.",
     "exampleTranslation": "Водитель остановил автобус.",
@@ -37665,17 +37796,21 @@
   {
     "id": "turistas",
     "word": "turistas",
-    "displayWord": "turìstas",
+    "displayWord": "turìstas, turìstė",
     "partOfSpeech": "noun",
     "theme": "travel-transport",
     "forms": {
-      "nominative": "turistas",
-      "genitive": "turisto",
-      "gender": "m",
-      "number": "singular"
+      "m": {
+        "nominative": "turistas",
+        "genitive": "turisto"
+      },
+      "f": {
+        "nominative": "turistė",
+        "genitive": "turistės"
+      }
     },
-    "grammarNote": "Именительный и родительный падежи единственного числа; мужской род.",
-    "translation": "турист",
+    "grammarNote": "Именительный и родительный падежи единственного числа для мужского и женского рода.",
+    "translation": "турист, туристка",
     "example": "Turistas ieško viešbučio.",
     "exampleTranslation": "Турист ищет гостиницу.",
     "symbol": "🎒"
@@ -37683,16 +37818,20 @@
   {
     "id": "gidas",
     "word": "gidas",
-    "displayWord": "gìdas",
+    "displayWord": "gìdas, gìdė",
     "partOfSpeech": "noun",
     "theme": "travel-transport",
     "forms": {
-      "nominative": "gidas",
-      "genitive": "gido",
-      "gender": "m",
-      "number": "singular"
+      "m": {
+        "nominative": "gidas",
+        "genitive": "gido"
+      },
+      "f": {
+        "nominative": "gidė",
+        "genitive": "gidės"
+      }
     },
-    "grammarNote": "Именительный и родительный падежи единственного числа; мужской род.",
+    "grammarNote": "Именительный и родительный падежи единственного числа для мужского и женского рода.",
     "translation": "гид; экскурсовод",
     "example": "Gidas pasakoja apie senamiestį.",
     "exampleTranslation": "Гид рассказывает о старом городе.",
@@ -37950,42 +38089,6 @@
     "symbol": "🚫"
   },
   {
-    "id": "draugė",
-    "word": "draugė",
-    "displayWord": "draũgė",
-    "partOfSpeech": "noun",
-    "theme": "relationships-communication",
-    "forms": {
-      "nominative": "draugė",
-      "genitive": "draugės",
-      "gender": "f",
-      "number": "singular"
-    },
-    "grammarNote": "Именительный и родительный падежи единственного числа; женский род.",
-    "translation": "подруга",
-    "example": "Mano draugė gyvena netoli.",
-    "exampleTranslation": "Моя подруга живёт недалеко.",
-    "symbol": "👩"
-  },
-  {
-    "id": "kaimynė",
-    "word": "kaimynė",
-    "displayWord": "kaimỹnė",
-    "partOfSpeech": "noun",
-    "theme": "relationships-communication",
-    "forms": {
-      "nominative": "kaimynė",
-      "genitive": "kaimynės",
-      "gender": "f",
-      "number": "singular"
-    },
-    "grammarNote": "Именительный и родительный падежи единственного числа; женский род.",
-    "translation": "соседка",
-    "example": "Kaimynė pakvietė mane arbatos.",
-    "exampleTranslation": "Соседка пригласила меня на чай.",
-    "symbol": "🏘️"
-  },
-  {
     "id": "klasės draugas",
     "word": "klasės draugas",
     "displayWord": "klãsės draũgas",
@@ -38006,17 +38109,21 @@
   {
     "id": "pažįstamas",
     "word": "pažįstamas",
-    "displayWord": "pažį́stamas",
+    "displayWord": "pažį́stamas, pažį́stama",
     "partOfSpeech": "noun",
     "theme": "relationships-communication",
     "forms": {
-      "nominative": "pažįstamas",
-      "genitive": "pažįstamo",
-      "gender": "m",
-      "number": "singular"
+      "m": {
+        "nominative": "pažįstamas",
+        "genitive": "pažįstamo"
+      },
+      "f": {
+        "nominative": "pažįstama",
+        "genitive": "pažįstamos"
+      }
     },
-    "grammarNote": "Субстантивированное причастие в значении «знакомый человек»; именительный и родительный падежи единственного числа мужского рода. Склоняется как прилагательное; женская форма — pažįstama.",
-    "translation": "знакомый",
+    "grammarNote": "Именительный и родительный падежи единственного числа для мужского и женского рода. Субстантивированное причастие в значении «знакомый человек». Склоняется как прилагательное.",
+    "translation": "знакомый, знакомая",
     "example": "Jis yra senas mano pažįstamas.",
     "exampleTranslation": "Он мой давний знакомый.",
     "symbol": "🤝"
@@ -38309,17 +38416,21 @@
   {
     "id": "policininkas",
     "word": "policininkas",
-    "displayWord": "polìcininkas",
+    "displayWord": "polìcininkas, polìcininkė",
     "partOfSpeech": "noun",
     "theme": "relationships-communication",
     "forms": {
-      "nominative": "policininkas",
-      "genitive": "policininko",
-      "gender": "m",
-      "number": "singular"
+      "m": {
+        "nominative": "policininkas",
+        "genitive": "policininko"
+      },
+      "f": {
+        "nominative": "policininkė",
+        "genitive": "policininkės"
+      }
     },
-    "grammarNote": "Именительный и родительный падежи единственного числа; мужской род.",
-    "translation": "полицейский",
+    "grammarNote": "Именительный и родительный падежи единственного числа для мужского и женского рода.",
+    "translation": "полицейский, полицейская",
     "example": "Policininkas padėjo rasti kelią.",
     "exampleTranslation": "Полицейский помог найти дорогу.",
     "symbol": "👮"
@@ -38591,17 +38702,21 @@
   {
     "id": "pacientas",
     "word": "pacientas",
-    "displayWord": "pacieñtas",
+    "displayWord": "pacieñtas, pacieñtė",
     "partOfSpeech": "noun",
     "theme": "health-hygiene",
     "forms": {
-      "nominative": "pacientas",
-      "genitive": "paciento",
-      "gender": "m",
-      "number": "singular"
+      "m": {
+        "nominative": "pacientas",
+        "genitive": "paciento"
+      },
+      "f": {
+        "nominative": "pacientė",
+        "genitive": "pacientės"
+      }
     },
-    "grammarNote": "Именительный и родительный падежи единственного числа; мужской род.",
-    "translation": "пациент",
+    "grammarNote": "Именительный и родительный падежи единственного числа для мужского и женского рода.",
+    "translation": "пациент, пациентка",
     "example": "Pacientas laukia gydytojo.",
     "exampleTranslation": "Пациент ждёт врача.",
     "symbol": "🩺"
@@ -39375,17 +39490,21 @@
   {
     "id": "pirkėjas",
     "word": "pirkėjas",
-    "displayWord": "pirkė́jas",
+    "displayWord": "pirkė́jas, pirkė́ja",
     "partOfSpeech": "noun",
     "theme": "shopping-trade",
     "forms": {
-      "nominative": "pirkėjas",
-      "genitive": "pirkėjo",
-      "gender": "m",
-      "number": "singular"
+      "m": {
+        "nominative": "pirkėjas",
+        "genitive": "pirkėjo"
+      },
+      "f": {
+        "nominative": "pirkėja",
+        "genitive": "pirkėjos"
+      }
     },
-    "grammarNote": "Именительный и родительный падежи единственного числа; мужской род.",
-    "translation": "покупатель",
+    "grammarNote": "Именительный и родительный падежи единственного числа для мужского и женского рода.",
+    "translation": "покупатель, покупательница",
     "example": "Pirkėjas moka už prekes.",
     "exampleTranslation": "Покупатель платит за товары.",
     "symbol": "🛍️"
@@ -40553,17 +40672,21 @@
   {
     "id": "padavėjas",
     "word": "padavėjas",
-    "displayWord": "padavė́jas",
+    "displayWord": "padavė́jas, padavė́ja",
     "partOfSpeech": "noun",
     "theme": "services",
     "forms": {
-      "nominative": "padavėjas",
-      "genitive": "padavėjo",
-      "gender": "m",
-      "number": "singular"
+      "m": {
+        "nominative": "padavėjas",
+        "genitive": "padavėjo"
+      },
+      "f": {
+        "nominative": "padavėja",
+        "genitive": "padavėjos"
+      }
     },
-    "grammarNote": "Именительный и родительный падежи единственного числа; мужской род.",
-    "translation": "официант",
+    "grammarNote": "Именительный и родительный падежи единственного числа для мужского и женского рода.",
+    "translation": "официант, официантка",
     "example": "Padavėjas atnešė valgiaraštį.",
     "exampleTranslation": "Официант принёс меню.",
     "symbol": "🧑‍🍳"

@@ -147,6 +147,22 @@ class DownloadTests(unittest.TestCase):
         self.assertEqual(self.request.call_count, 1)
         self.assertEqual(self.path.read_bytes(), self.source)
 
+    def test_paired_noun_matches_both_nominatives_in_order(self):
+        card = {
+            "id": "senelis",
+            "word": "senelis",
+            "partOfSpeech": "noun",
+            "forms": {
+                "m": {"nominative": "senelis", "genitive": "senelio"},
+                "f": {"nominative": "senelė", "genitive": "senelės"},
+            },
+        }
+        self.path.write_bytes(json.dumps([card]).encode())
+        self.serve([row(1, "senelis"), row(2, "senelis, senelė")], response(MP3))
+        report = download.run(self.root)
+        self.assertEqual(report["matched"][0]["vdu_id"], 2)
+        self.assertEqual(report["downloaded"], ["senelis"])
+
     def test_existing_paths_and_empty_fields(self):
         source = (
             b'[{"id":"a","word":"a","partOfSpeech":"noun","audio":null},'
